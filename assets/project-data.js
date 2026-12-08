@@ -106,6 +106,7 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Technical control", text: "Executable SQL, formula-driven Excel and browser reporting reconcile across delivery surfaces with explicit evidence boundaries." }
     ],
     artifacts: [
+      { label: "Vietnam bank asset quality and provisions", type: "WEB", href: "cases/vietnam-bank-asset-quality/index.html", detail: "Nhóm nợ và dự phòng từ BCTC công bố tại Việt Nam" },
       { label: "Vietnam mortgage monthly monitoring", type: "WEB", href: "cases/vietnam-mortgage/index.html", detail: "Báo cáo tháng bằng tiếng Việt · dữ liệu mô phỏng" },
       { label: "Open credit risk dashboard", type: "WEB", href: "dashboards/project-2/index.html", detail: "Seven-view interactive credit risk monitoring" },
       { label: "Credit Portfolio Monitoring README", type: "MD", href: "evidence/project-2/README.md", detail: "Scope, evidence and claim boundary" },

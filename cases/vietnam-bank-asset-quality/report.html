@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="So sánh nhóm nợ và đối soát dự phòng cho vay từ báo cáo tài chính ngân hàng Việt Nam.">
+  <title>Chất lượng tài sản và dự phòng · Ngân hàng Việt Nam</title>
+  <link rel="stylesheet" href="report.css">
+  <script src="report.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Điều hướng">
+      <a href="../../">← Credit Portfolio Monitoring</a>
+      <div><a href="#peers">Danh mục</a><a href="#vib">Đối soát VIB</a><a href="#sources">Nguồn và dữ liệu</a></div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="kicker">BCTC hợp nhất · Ngân hàng Việt Nam</p>
+      <h1>Chất lượng tài sản<br class="wide"> và dự phòng</h1>
+      <p class="lede">Theo dõi nợ nhóm 2, nợ nhóm 3–5 và dự phòng cho vay. Mỗi số liệu đều có đường dẫn đến trang của báo cáo nguồn.</p>
+      <dl class="counts">
+        <div><dt>Ngân hàng</dt><dd>$bank_count</dd></div>
+        <div><dt>Điểm ngân hàng–kỳ</dt><dd>$stock_count</dd></div>
+        <div><dt>Dòng đối soát dự phòng</dt><dd>$flow_count</dd></div>
+        <div><dt>BCTC nguồn</dt><dd>$source_count</dd></div>
+      </dl>
+    </section>
+
+    <section id="peers">
+      <h2>So sánh danh mục</h2>
+      <p>So sánh tại cùng ngày báo cáo. Tỷ lệ nhóm nợ dùng tổng năm nhóm làm mẫu số. Nếu cho vay ký quỹ nằm sẵn trong nhóm 1, bảng ghi rõ và giữ nguyên cách công bố.</p>
+      <div class="controls">
+        <label>Ngày báo cáo <select id="period"></select></label>
+        <label>Chỉ tiêu để sắp xếp <select id="sort">
+          <option value="npl_pct">Tỷ lệ nhóm 3–5</option>
+          <option value="group2_pct">Tỷ lệ nhóm 2</option>
+          <option value="five_groups">Dư nợ năm nhóm</option>
+          <option value="core_coverage_pct">Bao phủ nhóm 3–5</option>
+        </select></label>
+      </div>
+      <p id="coverage" class="note" role="status"></p>
+      <div class="scroll" role="region" aria-label="Bảng so sánh ngân hàng" tabindex="0">
+        <table id="peer-table">
+          <thead><tr><th scope="col">Ngân hàng</th><th scope="col">Cho vay gộp<br>tỷ VND</th><th scope="col">Nhóm 2<br>%</th><th scope="col">Nhóm 3–5<br>%</th><th scope="col">Bao phủ<br>%</th><th scope="col">So với mốc trước<br>điểm %</th><th scope="col">Phạm vi và nguồn</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Bao phủ tại đây là dự phòng chung cộng dự phòng cụ thể chia số dư nhóm 3–5. Số dư dự phòng riêng cho ký quỹ, nếu được trình bày tách, có trong CSV.</p>
+    </section>
+
+    <section id="bank">
+      <h2>Theo dõi một ngân hàng</h2>
+      <div class="controls"><label>Ngân hàng <select id="ticker"></select></label>
+        <label>Kỳ đối soát dự phòng <select id="flow-period"></select></label></div>
+      <h3>Số dư và tỷ lệ theo kỳ</h3>
+      <div class="scroll" role="region" aria-label="Diễn biến theo kỳ" tabindex="0">
+        <table id="trend-table">
+          <thead><tr><th scope="col">Ngày</th><th scope="col">Nhóm 2<br>tỷ VND</th><th scope="col">Nhóm 3–5<br>tỷ VND</th><th scope="col">Tỷ lệ nhóm 3–5<br>%</th><th scope="col">Thay đổi do số dư xấu<br>điểm %</th><th scope="col">Thay đổi do mẫu số<br>điểm %</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Hai tác động cộng thành thay đổi tỷ lệ so với mốc liền trước có dữ liệu cùng phạm vi. Phân rã này là phép tính từ số dư, không xác định các luồng chuyển nhóm.</p>
+      <h3>Cầu nối dự phòng <span class="unit">· tỷ VND</span></h3>
+      <div class="scroll" role="region" aria-label="Cầu nối dự phòng" tabindex="0">
+        <table id="flows-table">
+          <thead><tr><th scope="col">Loại dự phòng</th><th scope="col">Đầu kỳ</th><th scope="col">Trích lập ròng</th><th scope="col">Sử dụng</th><th scope="col">Điều chỉnh khác</th><th scope="col">Cuối kỳ</th><th scope="col">Sai số<br>VND</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="flow-note"></p>
+    </section>
+
+    <section id="vib">
+      <h2>VIB · Đối soát hai mẫu số</h2>
+      <p class="callout">Tại 30/06/2026, cùng số dư nhóm 3–5 cho kết quả <strong>2,93%</strong> trên cho vay khách hàng và <strong>2,10%</strong> trên tổng tài sản có rủi ro tín dụng trong Thuyết minh 44.1. Dùng định nghĩa chỉ tiêu khi so sánh.</p>
+      <div class="scroll" role="region" aria-label="Mẫu số tỷ lệ VIB" tabindex="0">
+        <table id="scope-table">
+          <thead><tr><th scope="col">Mốc</th><th scope="col">Nhóm 3–5<br>tỷ VND</th><th scope="col">Cho vay khách hàng<br>tỷ VND</th><th scope="col">Tài sản có rủi ro<br>tỷ VND</th><th scope="col">Tỷ lệ trên cho vay<br>%</th><th scope="col">Tỷ lệ trên tài sản có rủi ro<br>%</th><th scope="col">Công bố<br>%</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>Trong 6 tháng đầu 2026, VIB trích lập 2.485,863 tỷ đồng dự phòng cho vay và sử dụng 2.281,670 tỷ đồng. Số dư tăng 204,193 tỷ đồng. Mức trích trong kỳ và số dư cuối kỳ đo hai việc khác nhau.</p>
+    </section>
+
+    <section id="versions">
+      <h2>Giữ dấu vết khi số so sánh được trình bày lại</h2>
+      <p>Chuỗi Vietcombank sử dụng số so sánh 31/12/2025 từ báo cáo quý III/2026 ở các chỉ tiêu được trình bày lại. Bảng dưới đây giữ lại số từ BCTC năm đã kiểm toán để người đọc kiểm tra thay đổi.</p>
+      <details>
+        <summary>Xem đối chiếu từng chỉ tiêu Vietcombank tại 31/12/2025</summary>
+        <div class="scroll" role="region" aria-label="Số so sánh trình bày lại" tabindex="0">
+          <table id="version-table">
+            <thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">BCTC năm 2025<br>triệu VND</th><th scope="col">Số trình bày lại<br>triệu VND</th><th scope="col">Thay đổi<br>triệu VND</th><th scope="col">Nguồn</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="sources">
+      <h2>Nguồn và dữ liệu</h2>
+      <ul class="downloads">
+        <li><a href="kpis.csv" download>Tải nhóm nợ và KPI</a></li>
+        <li><a href="provision_reconciliation.csv" download>Tải đối soát dự phòng</a></li>
+        <li><a href="vib_denominator_reconciliation.csv" download>Tải đối soát mẫu số VIB</a></li>
+        <li><a href="data/sources.csv" download>Tải danh mục BCTC</a></li>
+        <li><a href="data/research_register.csv" download>Tải nhật ký tìm nguồn</a></li>
+        <li><a href="https://github.com/susayold/credit-portfolio-monitoring/blob/main/cases/vietnam-bank-asset-quality/RISK_MEMO.md">Đọc memo quản trị</a></li>
+        <li><a href="data/restatements.csv" download>Tải đối chiếu số trình bày lại</a></li>
+        <li><a href="https://github.com/susayold/credit-portfolio-monitoring/tree/main/cases/vietnam-bank-asset-quality">Phương pháp và cách chạy lại</a></li>
+      </ul>
+      <details>
+        <summary>Xem BCTC nguồn và trạng thái</summary>
+        <div class="scroll" role="region" aria-label="Danh mục nguồn" tabindex="0">
+          <table id="source-table">
+            <thead><tr><th scope="col">BCTC</th><th scope="col">Ngày</th><th scope="col">Tình trạng BCTC</th><th scope="col">Nơi đăng tải</th><th scope="col">Tệp nguồn</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="note">Chỉ tiêu dùng số liệu tổng hợp theo BCTC hợp nhất tại Việt Nam. Số liệu công bố có thể được soát xét hoặc trình bày lại. Phân loại nợ chi tiết, chuyển nhóm theo khoản vay, IFRS 9 ECL và số liệu toàn hệ thống nằm ngoài phạm vi case.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Credit Portfolio Monitoring · Chuyên đề dữ liệu công bố đến $latest</div></footer>
+  <script id="project-data" type="application/json">$data</script>
+</body>
+</html>
