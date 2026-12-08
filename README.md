@@ -31,6 +31,7 @@ This project presents a governed credit portfolio monitoring framework that conn
 ## Explore The Project
 
 - [Project overview](https://susayold.github.io/credit-portfolio-monitoring/)
+- [SME Credit Risk Data Mart & Limit Monitoring](cases/sme-credit-risk-data-mart/) — Khoản vay mô phỏng, SQL đối soát, Power BI và memo xử lý cảnh báo hạn mức.
 - [Vietnam bank asset quality and provisions](https://susayold.github.io/credit-portfolio-monitoring/cases/vietnam-bank-asset-quality/) — Đối soát nợ nhóm 1–5 và dự phòng từ BCTC ngân hàng Việt Nam, kèm [phương pháp và nguồn](cases/vietnam-bank-asset-quality/README.md).
 - [Vietnam mortgage monthly monitoring case](https://susayold.github.io/credit-portfolio-monitoring/cases/vietnam-mortgage/) — Bản báo cáo tháng bằng tiếng Việt, dữ liệu mô phỏng và [cách chạy lại](cases/vietnam-mortgage/README.md).
 - [Interactive risk dashboard](https://susayold.github.io/credit-portfolio-monitoring/dashboards/project-2/)

@@ -1,0 +1,16 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["KyChot", "HanMuc", "GiaoDich"]
+
+ref table KyChot
+ref table HanMuc
+ref table GiaoDich

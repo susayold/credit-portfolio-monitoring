@@ -1,0 +1,3 @@
+relationship 75e15a6d-e865-5fdb-8f0c-935d921eb422
+	fromColumn: GiaoDich.SnapshotKey
+	toColumn: HanMuc.SnapshotKey

@@ -5,6 +5,7 @@
 | Start here | `OPEN_THIS_FIRST.html` |
 | Interactive dashboard | `dashboard/index.html` |
 | Project explanation | `README.md` |
+| SME credit risk and limit monitoring | [Synthetic inputs, SQL, Power BI and alert memo](cases/sme-credit-risk-data-mart/README.md) |
 | Vietnam bank asset quality and provisions | [Dashboard, filing register, datasets and memo](cases/vietnam-bank-asset-quality/README.md) |
 | Vietnam mortgage monthly monitoring | [Case report, datasets and methodology](cases/vietnam-mortgage/README.md) |
 | Executive decision | `EXECUTIVE_SUMMARY.md` |

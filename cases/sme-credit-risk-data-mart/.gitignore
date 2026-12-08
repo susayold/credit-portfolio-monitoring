@@ -1,0 +1,6 @@
+# Power BI Desktop cache and per-user settings
+.pbi/
+# Ad hoc local SQLite files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,106 @@
+table KyChot
+	lineageTag: 7bff701c-64fc-5d7a-83c3-877c8861ac47
+
+	measure 'Dư nợ bản trình lại' = CALCULATE(MAX(KyChot[Dư nợ công bố tỷ]), KyChot[Phiên] = "RESTATED")
+		formatString: #,0.00
+		lineageTag: 0ab99cc8-f3ee-5729-b7fa-e8ebffc1bbca
+
+	measure 'PAR30 bản trình lại' = CALCULATE(MAX(KyChot[PAR30]), KyChot[Phiên] = "RESTATED")
+		formatString: 0.00%
+		lineageTag: b444335b-f836-5096-aabb-26dab04373cc
+
+	column 'Ngày chốt'
+		dataType: string
+		lineageTag: dcff1645-48c6-5fff-9e19-493af2796dfc
+		summarizeBy: none
+		sourceColumn: snapshot_on
+
+	column 'Phiên'
+		dataType: string
+		lineageTag: 51dae539-7540-53a6-9047-2bb9dbcec6c6
+		summarizeBy: none
+		sourceColumn: edition
+
+	column 'Cutoff UTC'
+		dataType: string
+		lineageTag: ad44c7ae-abb2-577c-9049-cc68b8e457f1
+		summarizeBy: none
+		sourceColumn: cutoff_at
+
+	column 'Phát hành'
+		dataType: string
+		lineageTag: 31b6c93f-751e-55b5-af02-74346dc87e31
+		summarizeBy: none
+		sourceColumn: release_status
+
+	column 'Hạn mức'
+		dataType: int64
+		lineageTag: 301e0641-c326-51bc-bbcf-919c5009fd88
+		summarizeBy: none
+		sourceColumn: facilities
+		formatString: 0
+
+	column 'Chờ đối soát'
+		dataType: int64
+		lineageTag: cdbc6951-0f55-5bac-8ebc-42a3323c8727
+		summarizeBy: none
+		sourceColumn: held_facilities
+		formatString: 0
+
+	column 'Vượt xác nhận'
+		dataType: int64
+		lineageTag: 9c6b07ce-60be-527a-b822-1128e75bdb94
+		summarizeBy: none
+		sourceColumn: confirmed_breaches
+		formatString: 0
+
+	column 'Phần vượt tỷ'
+		dataType: double
+		lineageTag: 35ac81eb-9b48-5c13-a39a-dfe4640b2740
+		summarizeBy: none
+		sourceColumn: confirmed_excess_vnd
+		formatString: #,0.00;(#,0.00);0.00
+
+	column 'Dư nợ công bố tỷ'
+		dataType: double
+		lineageTag: 3748e270-8c5a-5ed3-8e16-31043b08d0e6
+		summarizeBy: none
+		sourceColumn: reported_balance_vnd
+		formatString: #,0.00;(#,0.00);0.00
+
+	column 'Sử dụng danh mục'
+		dataType: double
+		lineageTag: f78d2b96-60e3-5588-909c-f7f16ed94c82
+		summarizeBy: none
+		sourceColumn: reported_utilization
+		formatString: 0.00%
+
+	column 'PAR30'
+		dataType: double
+		lineageTag: 92234e02-fe4a-5017-9e17-167e3050752a
+		summarizeBy: none
+		sourceColumn: reported_par30
+		formatString: 0.00%
+
+	partition KyChot = m
+		mode: import
+		source =
+				#table(
+					type table [snapshot_on = text, edition = text, cutoff_at = text, release_status = text, facilities = Int64.Type, held_facilities = Int64.Type, confirmed_breaches = Int64.Type, confirmed_excess_vnd = number, reported_balance_vnd = number, reported_utilization = number, reported_par30 = number],
+					{
+						{"2026-06-30", "ORIGINAL", "2026-06-30T17:00:00Z", "READY", 42, 0, 0, 0, 273.863666671, 0.1450549081943856, 0.0},
+						{"2026-06-30", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 0, 0, 273.863666671, 0.1450549081943856, 0.0},
+						{"2026-07-31", "ORIGINAL", "2026-07-31T17:00:00Z", "READY", 42, 0, 0, 0, 316.942000009, 0.16787182203866524, 0.0},
+						{"2026-07-31", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 0, 0, 316.942000009, 0.16787182203866524, 0.0},
+						{"2026-08-31", "ORIGINAL", "2026-08-31T17:00:00Z", "READY", 42, 0, 0, 0, 378.720000013, 0.20059322034586866, 0.032965427406979955},
+						{"2026-08-31", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 0, 0, 378.720000013, 0.20059322034586866, 0.032965427406979955},
+						{"2026-09-30", "ORIGINAL", "2026-09-30T17:00:00Z", "READY", 42, 0, 0, 0, 387.740000011, 0.20537076271769067, 0.0},
+						{"2026-09-30", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 0, 0, 387.740000011, 0.20537076271769067, 0.0},
+						{"2026-10-31", "ORIGINAL", "2026-10-31T17:00:00Z", "READY", 42, 0, 0, 0, 389.018666675, 0.2060480226032839, 0.0},
+						{"2026-10-31", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 0, 0, 389.018666675, 0.2060480226032839, 0.0},
+						{"2026-11-30", "ORIGINAL", "2026-11-30T17:00:00Z", "HOLD", 42, 1, 1, 5, null, null, null},
+						{"2026-11-30", "RESTATED", "2026-12-03T10:00:00Z", "READY", 42, 0, 1, 5, 434.634333342, 0.23143468229073483, 0.034511769663159525}
+					}
+				)
+
+	annotation PBI_ResultType = Table

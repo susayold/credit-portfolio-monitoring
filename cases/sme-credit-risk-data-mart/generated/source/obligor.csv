@@ -1,0 +1,41 @@
+obligor_id,obligor_name,group_id,industry
+SME001,Phân phối Mô phỏng 001,G001,Phân phối thép
+SME002,Phân phối Mô phỏng 002,G002,Phân phối thép
+SME003,Phân phối Mô phỏng 003,G003,Phân phối thép
+SME004,Phân phối Mô phỏng 004,G001,Phân phối thép
+SME005,Doanh nghiệp Mô phỏng 005,G005,Phân phối thép
+SME006,Doanh nghiệp Mô phỏng 006,G005,Phân phối thép
+SME007,Doanh nghiệp Mô phỏng 007,G006,Phân phối thiết bị
+SME008,Doanh nghiệp Mô phỏng 008,G006,Phân phối thiết bị
+SME009,Doanh nghiệp Mô phỏng 009,G007,Phân phối thép
+SME010,Doanh nghiệp Mô phỏng 010,G007,Phân phối thép
+SME011,Doanh nghiệp Mô phỏng 011,G008,Phân phối thép
+SME012,Doanh nghiệp Mô phỏng 012,G008,Phân phối bao bì
+SME013,Doanh nghiệp Mô phỏng 013,G009,Phân phối thiết bị
+SME014,Doanh nghiệp Mô phỏng 014,G009,Phân phối thép
+SME015,Doanh nghiệp Mô phỏng 015,G010,Phân phối bao bì
+SME016,Doanh nghiệp Mô phỏng 016,G010,Phân phối thép
+SME017,Doanh nghiệp Mô phỏng 017,G011,Phân phối thép
+SME018,Doanh nghiệp Mô phỏng 018,G011,Phân phối bao bì
+SME019,Doanh nghiệp Mô phỏng 019,G012,Phân phối thiết bị
+SME020,Doanh nghiệp Mô phỏng 020,G012,Phân phối thiết bị
+SME021,Doanh nghiệp Mô phỏng 021,G013,Phân phối thép
+SME022,Doanh nghiệp Mô phỏng 022,G013,Phân phối thiết bị
+SME023,Doanh nghiệp Mô phỏng 023,G014,Phân phối bao bì
+SME024,Doanh nghiệp Mô phỏng 024,G014,Phân phối bao bì
+SME025,Doanh nghiệp Mô phỏng 025,G015,Phân phối thép
+SME026,Doanh nghiệp Mô phỏng 026,G015,Phân phối thiết bị
+SME027,Doanh nghiệp Mô phỏng 027,G016,Phân phối thiết bị
+SME028,Doanh nghiệp Mô phỏng 028,G016,Phân phối bao bì
+SME029,Doanh nghiệp Mô phỏng 029,G017,Phân phối thiết bị
+SME030,Doanh nghiệp Mô phỏng 030,G017,Phân phối bao bì
+SME031,Doanh nghiệp Mô phỏng 031,G018,Phân phối bao bì
+SME032,Doanh nghiệp Mô phỏng 032,G018,Phân phối thép
+SME033,Doanh nghiệp Mô phỏng 033,G019,Phân phối thiết bị
+SME034,Doanh nghiệp Mô phỏng 034,G019,Phân phối bao bì
+SME035,Doanh nghiệp Mô phỏng 035,G020,Phân phối thép
+SME036,Doanh nghiệp Mô phỏng 036,G020,Phân phối thép
+SME037,Doanh nghiệp Mô phỏng 037,G021,Phân phối thiết bị
+SME038,Doanh nghiệp Mô phỏng 038,G021,Phân phối thép
+SME039,Doanh nghiệp Mô phỏng 039,G022,Phân phối thiết bị
+SME040,Doanh nghiệp Mô phỏng 040,G022,Phân phối thép
