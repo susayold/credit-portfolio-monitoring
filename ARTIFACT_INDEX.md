@@ -5,6 +5,7 @@
 | Start here | `OPEN_THIS_FIRST.html` |
 | Interactive dashboard | `dashboard/index.html` |
 | Project explanation | `README.md` |
+| Vietnam mortgage monthly monitoring | [Case report, datasets and methodology](cases/vietnam-mortgage/README.md) |
 | Executive decision | `EXECUTIVE_SUMMARY.md` |
 | Risk Committee action | `reports/risk_committee_monitoring_memo.md` |
 | Validation | `validation/web_first_release_validation_report.md` |

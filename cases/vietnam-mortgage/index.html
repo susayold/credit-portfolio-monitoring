@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case mô phỏng báo cáo tháng về danh mục cho vay mua nhà cá nhân tại Việt Nam.">
+  <title>Danh mục vay mua nhà · Tháng 11/2026</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <a class="skip" href="#report">Đến nội dung</a>
+  <header>
+    <div class="wrap masthead">
+      <a href="../../">← Credit Portfolio Monitoring</a>
+      <a href="#data">Tải bảng số liệu</a>
+    </div>
+  </header>
+  <main id="report" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="period">Báo cáo tháng · 30/11/2026</p>
+      <h1>Danh mục vay mua nhà</h1>
+      <p class="scope">Case mô phỏng cho một ngân hàng tại Việt Nam. Toàn bộ số liệu báo cáo tháng và các ngưỡng quản trị là giả định.</p>
+    </section>
+
+    <section aria-labelledby="summary">
+      <h2 id="summary">Quyết định đề xuất</h2>
+      <p class="decision"><strong>Giữ trần dư nợ kênh đối tác dự án ở mức 35,00% và tạm hoãn mở rộng nhóm LTV trên 75%.</strong>
+        Rà soát ngay các khoản chuyển sang 90+ ngày quá hạn. Tỷ lệ 30+ toàn danh mục giảm nhẹ, trong khi kênh đối tác tiếp tục xấu đi và tỷ lệ 90+ toàn danh mục vừa vượt ngưỡng.</p>
+      <dl class="kpis">
+        <div><dt>Dư nợ gốc cuối tháng</dt><dd>5.585,26 <small>tỷ đồng</small></dd><dd class="kpi-note">+6,17% so với tháng 10</dd></div>
+        <div><dt>Tỷ lệ dư nợ 30+ DPD</dt><dd>2,92%</dd><dd class="kpi-note">−0,03 đpt so với tháng 10</dd></div>
+        <div><dt>Tỷ lệ dư nợ 90+ DPD</dt><dd>1,06%</dd><dd class="kpi-note">+0,33 đpt so với tháng 10</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="channel">
+      <h2 id="channel">Kênh đối tác kéo tỷ lệ 30+ đi lên</h2>
+      <p>Đối tác dự án chiếm 33,45% dư nợ nhưng có tỷ lệ 30+ là 4,51%. Kênh này đóng góp +0,16 đpt vào biến động tỷ lệ 30+ toàn danh mục. Mức −0,18 đpt từ chi nhánh bù lại phần tăng đó.</p>
+      <div class="table-wrap" role="region" aria-label="Phân tích theo kênh" tabindex="0">
+        <table>
+          <caption>Tháng 11/2026 · Dư nợ gốc theo kênh</caption>
+          <thead><tr><th scope="col">Kênh</th><th scope="col">Tỷ VND</th><th scope="col">Tỷ trọng</th><th scope="col">30+ tháng 10</th><th scope="col">30+ tháng 11</th><th scope="col">90+ tháng 11</th><th scope="col">Đóng góp Δ 30+</th><th scope="col">Dư nợ LTV &gt;75%</th></tr></thead>
+          <tbody>
+<tr><th scope="row">Toàn danh mục</th><td>5.585,26</td><td>100,00%</td><td>2,95%</td><td>2,92%</td><td>1,06%</td><td>−0,03 đpt</td><td>23,58%</td></tr>
+<tr><th scope="row">Chi nhánh</th><td>3.717,02</td><td>66,55%</td><td>2,37%</td><td>2,13%</td><td>1,03%</td><td>−0,18 đpt</td><td>12,99%</td></tr>
+<tr><th scope="row">Đối tác dự án</th><td>1.868,23</td><td>33,45%</td><td>4,16%</td><td>4,51%</td><td>1,11%</td><td>+0,16 đpt</td><td>44,66%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Trong tháng 11, <strong>8/15 khoản</strong> ở nhóm 60–89 DPD đầu kỳ đã chuyển lên 90+. Tổng dư nợ 90+ cuối kỳ là <strong>59,22 tỷ đồng</strong>. Trong lứa đối tác giải ngân tháng 08, <strong>2/53 khoản</strong> ở nhóm 30+ tại MOB3. Hai mẫu nhỏ định hướng rà soát hồ sơ và cần theo dõi thêm ở các lứa kế tiếp.</p>
+      <p class="note">Cầu nối dư nợ 30+ theo số dư gốc, tỷ đồng. Đầu kỳ 155,15 + vào 30+ 36,70 − rời 30+ 28,57 − gốc thu từ các khoản còn ở 30+ 0,00 = cuối kỳ 163,28. Số hiển thị làm tròn độc lập, bảng CSV đối soát đến từng đồng.</p>
+    </section>
+
+    <section aria-labelledby="actions">
+      <h2 id="actions">Ngưỡng và hành động</h2>
+      <div class="table-wrap" role="region" aria-label="Hành động quản trị" tabindex="0">
+        <table class="actions">
+          <thead><tr><th scope="col">Tín hiệu</th><th scope="col">Việc cần làm</th><th scope="col">Đầu mối và hạn</th><th scope="col">Điều kiện rà soát lại</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="red">Đỏ</span> · 30+ ≥ 2,50% hai kỳ liên tiếp</th><td>Tạm hoãn mở rộng phân khúc đối tác LTV &gt;75%. Rà soát hồ sơ theo dự án, lứa giải ngân và LTV lúc cấp.</td><td>Quản trị danh mục · 11/12/2026</td><td>Chốt nguyên nhân, biện pháp và có hai kỳ liên tiếp dưới ngưỡng trước khi đề xuất mở lại.</td></tr>
+            <tr><th scope="row"><span class="red">Đỏ</span> · 90+ ≥ 1,00%</th><td>Đối soát các khoản mới chuyển 90+. Phân công đầu mối xử lý, ghi phương án thu hồi và xác minh tình trạng hồ sơ bảo đảm.</td><td>Thu hồi nợ · 11/12/2026</td><td>100% khoản mới chuyển 90+ có người phụ trách và hướng xử lý. Tỷ lệ giảm dưới ngưỡng ở kỳ kế tiếp.</td></tr>
+            <tr><th scope="row"><span class="amber">Vàng</span> · Đối tác ≥ 32,00%, dưới trần 35,00%</th><td>Theo dõi dư nợ và dự phóng giải ngân hằng tuần. Trình phương án hạn chế giải ngân mới nếu dự kiến chạm trần.</td><td>Chính sách tín dụng bán lẻ · 15/12/2026</td><td>Hai kỳ liên tiếp dưới mức cảnh báo và xác nhận phần giải ngân cam kết.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Hành động và hạn xử lý là đề xuất trong tình huống mô phỏng. LTV là tỷ lệ khoản vay trên giá trị tài sản bảo đảm tại thời điểm cấp.</p>
+    </section>
+
+    <section aria-labelledby="trend">
+      <h2 id="trend">Diễn biến theo tháng</h2>
+      <div class="table-wrap" role="region" aria-label="Bảng diễn biến theo tháng" tabindex="0">
+        <table>
+          <caption>Tháng 01–11/2026 · Danh mục mô phỏng</caption>
+          <thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ, tỷ VND</th><th scope="col">Dư nợ 30+</th><th scope="col">Dư nợ 90+</th><th scope="col">Khoản mới lên 30+</th></tr></thead>
+          <tbody>
+<tr><th scope="row">2026-01</th><td>2.334,27</td><td>0,95%</td><td>0,00%</td><td>0,14%</td></tr>
+<tr><th scope="row">2026-02</th><td>2.672,80</td><td>1,51%</td><td>0,00%</td><td>0,70%</td></tr>
+<tr><th scope="row">2026-03</th><td>3.011,85</td><td>1,87%</td><td>0,09%</td><td>0,82%</td></tr>
+<tr><th scope="row">2026-04</th><td>3.348,45</td><td>1,53%</td><td>0,17%</td><td>0,46%</td></tr>
+<tr><th scope="row">2026-05</th><td>3.671,35</td><td>0,98%</td><td>0,20%</td><td>0,17%</td></tr>
+<tr><th scope="row">2026-06</th><td>3.985,42</td><td>1,27%</td><td>0,33%</td><td>0,53%</td></tr>
+<tr><th scope="row">2026-07</th><td>4.296,79</td><td>1,63%</td><td>0,48%</td><td>0,76%</td></tr>
+<tr><th scope="row">2026-08</th><td>4.627,27</td><td>2,19%</td><td>0,42%</td><td>0,96%</td></tr>
+<tr><th scope="row">2026-09</th><td>4.926,68</td><td>2,46%</td><td>0,70%</td><td>1,08%</td></tr>
+<tr><th scope="row">2026-10</th><td>5.260,86</td><td>2,95%</td><td>0,73%</td><td>1,01%</td></tr>
+<tr><th scope="row">2026-11</th><td>5.585,26</td><td>2,92%</td><td>1,06%</td><td>0,85%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">DPD là số ngày quá hạn. 30+/90+ dùng dư nợ gốc cuối tháng làm mẫu số. Tỷ lệ mới lên 30+ dùng số khoản còn dư nợ và dưới 30 DPD đầu tháng. Các chỉ số DPD phục vụ giám sát nội bộ trong case. Phân loại nợ và dự phòng cần dữ liệu và cơ chế đánh giá riêng.</p>
+    </section>
+
+    <section id="data" aria-labelledby="sources">
+      <h2 id="sources">Nguồn và bảng số liệu</h2>
+      <p><strong>Nguồn công khai để chọn sản phẩm.</strong> Tại 30/09/2026, VIB công bố cho vay mua nhà chiếm 55% danh mục cho vay bán lẻ và doanh nghiệp vừa và nhỏ, với tổng dư nợ của danh mục này là 271.000 tỷ đồng. Hai số liệu có phạm vi công bố theo quý và không tham gia sinh dữ liệu hay tính KPI mô phỏng. <a href="https://www.vib.com.vn/wps/wcm/connect/4554983d-110b-4881-9120-71089184ae2c/VIE%2BPerformance%2BAnnouncement%2B3Q26.pdf?CACHEID=ROOTWORKSPACE-4554983d-110b-4881-9120-71089184ae2c-q74PssA&amp;CONVERT_TO=url&amp;MOD=AJPERES#page=26">Tài liệu nhà đầu tư VIB 9T2026, trang 26</a>.</p>
+      <ul class="downloads">
+        <li><a href="monthly_kpis.csv" download>KPI tháng và cầu nối dư nợ</a></li>
+        <li><a href="roll_rates.csv" download>Ma trận chuyển nhóm DPD</a></li>
+        <li><a href="vintages.csv" download>Lứa giải ngân tại MOB3/MOB6</a></li>
+      </ul>
+      <p class="note"><a href="https://github.com/susayold/credit-portfolio-monitoring/tree/main/cases/vietnam-mortgage">Phương pháp, giả định và cách chạy lại trên GitHub</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">Credit Portfolio Monitoring · Vay mua nhà cá nhân · Case mô phỏng</div></footer>
+</body>
+</html>

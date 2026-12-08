@@ -31,6 +31,7 @@ This project presents a governed credit portfolio monitoring framework that conn
 ## Explore The Project
 
 - [Project overview](https://susayold.github.io/credit-portfolio-monitoring/)
+- [Vietnam mortgage monthly monitoring case](https://susayold.github.io/credit-portfolio-monitoring/cases/vietnam-mortgage/) — Bản báo cáo tháng bằng tiếng Việt, dữ liệu mô phỏng và [cách chạy lại](cases/vietnam-mortgage/README.md).
 - [Interactive risk dashboard](https://susayold.github.io/credit-portfolio-monitoring/dashboards/project-2/)
 - [Executive summary](EXECUTIVE_SUMMARY.md)
 - [Validation summary](VALIDATION_SUMMARY.md)
