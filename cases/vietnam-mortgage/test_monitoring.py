@@ -43,6 +43,16 @@ class MortgageMonitoringTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Broken loan continuity"):
             m.reconcile(self.loans, entries)
 
+    def test_vintage_denominator_rejects_duplicate_registered_loan(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate registered loan"):
+            m.reconcile([*self.loans, self.loans[0]], self.entries)
+
+    def test_servicing_entry_must_match_registered_loan(self):
+        entry = self.entries[0]
+        for loan in (replace(entry.loan, loan_id=-1), replace(entry.loan, ltv=100)):
+            with self.subTest(loan=loan), self.assertRaisesRegex(ValueError, "Loan register mismatch"):
+                m.reconcile(self.loans, [replace(entry, loan=loan), *self.entries[1:]])
+
     def test_roll_rates_conserve_opening_population_and_exclude_new(self):
         month = m.LAST_MONTH
         snapshots = self.months[month]
