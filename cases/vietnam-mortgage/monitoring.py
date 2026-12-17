@@ -149,10 +149,18 @@ def summarize(entries):
 
 
 def reconcile(loans, entries):
+    # The vintage denominator comes from the register, while DPD outcomes
+    # come from servicing entries. Reconcile both sides before calculating.
+    registered = {}
+    for loan in loans:
+        require(loan.loan_id not in registered, f"Duplicate registered loan {loan.loan_id}")
+        registered[loan.loan_id] = loan
+
     by_month = defaultdict(list)
     history = {}
     for e in entries:
         key = (e.loan.loan_id, e.month)
+        require(registered.get(e.loan.loan_id) == e.loan, f"Loan register mismatch {key}")
         require(key not in history, f"Duplicate loan-month {key}")
         require(min(e.opening, e.draw, e.repayment, e.payoff, e.closing) >= 0, f"Negative VND {key}")
         require((e.end_band == PAID) == (e.closing == 0), f"Exit/closing mismatch {key}")
@@ -166,7 +174,7 @@ def reconcile(loans, entries):
         by_month[e.month].append(e)
         history[key] = e
 
-    for loan in loans:
+    for loan in registered.values():
         require((loan.loan_id, loan.origination) in history, "Missing origination")
     prior_closing = 0
     prior_dpd30 = 0
