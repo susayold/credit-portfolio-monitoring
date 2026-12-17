@@ -112,11 +112,12 @@
   <div class="filter-block"><label for="policy-filter">Policy scenario</label><select id="policy-filter"></select><div class="note">Updates policy KPIs, allocation and recommendation.</div></div>
   <div class="filter-block"><label for="status-filter">KRI status</label><select id="status-filter"><option value="ALL">All statuses</option><option value="RED">Red</option><option value="AMBER">Amber</option><option value="GREEN">Green</option></select></div>
   <div class="filter-block"><label for="owner-filter">Risk owner</label><select id="owner-filter"><option value="ALL">All owners</option></select></div>
-  <div class="filter-block"><label>Selected evidence</label><div class="evidence-detail" id="evidence-detail"><b>No KRI selected</b>Click a KRI row to inspect source scope, impact method and claim boundary.</div></div>
+  <div class="filter-block"><label>Selected evidence</label><div class="evidence-detail" id="evidence-detail" aria-live="polite"><b>No KRI selected</b>Select a KRI to inspect its measurement period, trigger and action.</div></div>
   <div class="filter-block"><label>Period controls</label><select disabled><option>2017-12 (latest eligible observed)</option></select><div class="note">The period is frozen because the public package is a governed historical monitoring snapshot.</div></div>
 </aside>
 </div>
 
+<script src="../../assets/kri-evidence.js"></script>
 <script>
 const policyData=[
 {id:'baseline_current_25',label:'Baseline current 25%',approve:.7979010794,review:.2020989206,decline:0,bad:.1763919861,capture:.3019550466,el:0},
@@ -125,36 +126,93 @@ const policyData=[
 {id:'scenario_3_overlay_20',label:'Scenario 3 overlay 20%',approve:.4916079568,review:.5083920432,decline:0,bad:.1460588860,capture:.6438750706,el:.5029919113},
 {id:'scenario_4_decline_threshold_30',label:'Scenario 4 decline threshold 30%',approve:.4947159202,review:.4041676442,decline:.1011164356,bad:.1464246810,capture:.6407261053,el:.4995782670}
 ];
-const kriData=[
-{id:'KRI-001',metric:'Observed bad rate',value:.2135390742,status:'RED',state:'PERSISTENT',affected:10045,owner:'Portfolio Risk',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Excess bad rate above Green boundary x exposure x average LGD',boundary:'Matured accepted/booked outcomes only'},
-{id:'KRI-002',metric:'30+ DPD rate',value:.1233396584,status:'RED',state:'PERSISTENT',affected:130,owner:'Collections',scope:'Credit Portfolio Monitoring synthetic controls',impact:'Synthetic delinquent accounts and balance; no observed loss estimate',boundary:'Controls-testing servicing layer only'},
-{id:'KRI-003',metric:'PD PSI',value:.1270225257,status:'AMBER',state:'PERSISTENT',affected:10045,owner:'Model Risk',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Drift trigger; not directly monetised',boundary:'Fixed development bins'},
-{id:'KRI-004',metric:'Absolute calibration gap',value:.0288835023,status:'GREEN',state:'STABLE_GREEN',affected:10045,owner:'Model Owner',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Absolute PD gap x exposure x average LGD',boundary:'Latest eligible matured period'},
-{id:'KRI-005',metric:'Policy exception rate',value:.0506024096,status:'RED',state:'PERSISTENT',affected:63,owner:'Credit Policy',scope:'Risk System Rule Implementation / Credit Portfolio Monitoring simulation',impact:'Exception accounts x 10-minute handling-time assumption',boundary:'Historical booked-account routing simulation'},
-{id:'KRI-006',metric:'Stage 2 proxy share',value:.4829979739,status:'RED',state:'STATIC_REVIEW',affected:90111,owner:'Credit Risk',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Stage 2 proxy accounts, EAD and weighted ECL',boundary:'No observed production SICR trigger'},
-{id:'KRI-007',metric:'Downside ECL uplift',value:.5385113993,status:'RED',state:'STATIC_REVIEW',affected:186566,owner:'Finance Risk',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Downside ECL minus base ECL',boundary:'Frozen point-in-time scenario snapshot'},
-{id:'KRI-008',metric:'Critical control precision',value:.0131578947,status:'RED',state:'STATIC_REVIEW',affected:152,owner:'Fraud Strategy',scope:'Fraud Detection, Controls & Operational Risk synthetic controls',impact:'Critical alerts minus synthetic fraud-label hits',boundary:'Synthetic workflow; not live payment outcomes'}
+const kriWording=[
+{id:'KRI-001',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Excess bad rate above Green boundary x exposure x average LGD',boundary:'Matured accepted/booked outcomes only'},
+{id:'KRI-002',scope:'Credit Portfolio Monitoring synthetic controls',impact:'Synthetic delinquent accounts and balance; no observed loss estimate',boundary:'Controls-testing servicing layer only'},
+{id:'KRI-003',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Drift trigger; not directly monetised',boundary:'Fixed development bins'},
+{id:'KRI-004',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Absolute PD gap x exposure x average LGD',boundary:'Latest eligible matured period'},
+{id:'KRI-005',scope:'Risk System Rule Implementation / Credit Portfolio Monitoring simulation',impact:'Exception accounts x 10-minute handling-time assumption',boundary:'Historical booked-account routing simulation'},
+{id:'KRI-006',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Stage 2 proxy accounts, EAD and weighted ECL',boundary:'No observed production SICR trigger'},
+{id:'KRI-007',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Downside ECL minus base ECL',boundary:'Frozen point-in-time scenario snapshot'},
+{id:'KRI-008',scope:'Fraud Detection, Controls & Operational Risk synthetic controls',impact:'Critical alerts minus synthetic fraud-label hits',boundary:'Synthetic workflow; not live payment outcomes'}
 ];
+const kriData=KRI_SOURCE_ROWS.map(row=>({...row,...kriWording.find(wording=>wording.id===row.id)}));
 const grades=[{g:'A - Low',n:134769,bad:.1080},{g:'B - Moderate',n:269536,bad:.1605},{g:'C - Watch',n:269536,bad:.2006},{g:'D - High',n:404304,bad:.2344},{g:'E - Very High',n:269536,bad:.3145}];
-const pct=(v,d=2)=>(v*100).toFixed(d)+'%';const num=v=>new Intl.NumberFormat('en-US').format(v);
+const pct=(v,d=2)=>(v*100).toFixed(d)+'%';const formatKri=(k,v=k.value)=>k.id==='KRI-003'?v.toFixed(4):pct(v);const num=v=>new Intl.NumberFormat('en-US').format(v);
 const policyFilter=document.getElementById('policy-filter'),statusFilter=document.getElementById('status-filter'),ownerFilter=document.getElementById('owner-filter');
 policyData.forEach(p=>policyFilter.add(new Option(p.label,p.id)));policyFilter.value='scenario_1_recommended_20';
 [...new Set(kriData.map(k=>k.owner))].sort().forEach(o=>ownerFilter.add(new Option(o,o)));
 function renderPolicy(){const p=policyData.find(x=>x.id===policyFilter.value)||policyData[0];document.getElementById('policy-name').textContent=p.label;document.getElementById('policy-approve').textContent=pct(p.approve);document.getElementById('policy-review').textContent=pct(p.review);document.getElementById('policy-decline').textContent=pct(p.decline);document.getElementById('policy-bad').textContent=pct(p.bad);document.getElementById('policy-capture').textContent=pct(p.capture);document.getElementById('policy-el').textContent=pct(p.el);document.getElementById('alloc-approve').style.width=pct(p.approve);document.getElementById('alloc-review').style.width=pct(p.review);document.getElementById('alloc-decline').style.width=pct(p.decline);document.querySelectorAll('#policy-rows tr').forEach(r=>r.classList.toggle('active',r.dataset.id===p.id));const verdict=document.getElementById('policy-verdict'),reason=document.getElementById('policy-rationale');if(p.id==='scenario_1_recommended_20'||p.id==='scenario_3_overlay_20'){verdict.textContent='PILOT WITH CAPACITY REDESIGN';reason.textContent='Risk selection improves, but approval falls about 30pp and manual review rises roughly 150% versus baseline. Pilot with queue capacity, SLA and stop-loss controls before rollout.'}else if(p.id==='scenario_2_conservative_15'){verdict.textContent='DO NOT ROLL OUT';reason.textContent='The risk reduction is strongest, but 70.56% manual review is operationally infeasible and approval loss exceeds appetite. Use as downside sensitivity only.'}else if(p.id==='scenario_4_decline_threshold_30'){verdict.textContent='CONTROLLED SENSITIVITY';reason.textContent='This creates a measurable decline population and tests routing, but still requires applicant-level validation, adverse-action controls and operations capacity.'}else{verdict.textContent='CURRENT BASELINE';reason.textContent='Baseline preserves approval and workload but retains the highest approved bad rate. It is the comparison policy, not the preferred future state.'}}
 function initPolicyRows(){document.getElementById('policy-rows').innerHTML=policyData.map(p=>`<tr class="clickable" data-id="${p.id}"><td><b>${p.label}</b></td><td>${pct(p.approve)}</td><td>${pct(p.review)}</td><td>${pct(p.decline)}</td><td>${pct(p.bad)}</td></tr>`).join('');document.querySelectorAll('#policy-rows tr').forEach(r=>r.onclick=()=>{policyFilter.value=r.dataset.id;renderPolicy()})}
 function filteredKri(){return kriData.filter(k=>(statusFilter.value==='ALL'||k.status===statusFilter.value)&&(ownerFilter.value==='ALL'||k.owner===ownerFilter.value))}
-function kriRow(k,compact=false){return compact?`<tr class="clickable" data-kri="${k.id}"><td>${k.id}</td><td>${k.metric}</td><td><span class="status ${k.status}">${k.status}</span></td></tr>`:`<tr class="clickable" data-kri="${k.id}"><td>${k.id}</td><td><b>${k.metric}</b><br><small>${k.scope}</small></td><td>${pct(k.value)}</td><td><span class="status ${k.status}">${k.status}</span></td><td>${k.state}</td><td>${num(k.affected)}</td><td>${k.owner}</td></tr>`}
-function bindKriRows(){document.querySelectorAll('[data-kri]').forEach(r=>r.onclick=()=>showEvidence(r.dataset.kri))}
-function renderKri(){const rows=filteredKri();document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';document.getElementById('executive-kri').innerHTML=rows.filter(k=>k.status!=='GREEN').slice(0,5).map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;bindKriRows()}
-function showEvidence(id){const k=kriData.find(x=>x.id===id);if(!k)return;document.getElementById('evidence-detail').innerHTML=`<b>${k.id} | ${k.metric}</b><strong>Owner:</strong> ${k.owner}<br><strong>Source:</strong> ${k.scope}<br><strong>Impact method:</strong> ${k.impact}<br><strong>Boundary:</strong> ${k.boundary}`;if(innerWidth<=1120)document.getElementById('filters').classList.add('open')}
+const cellText=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function kriRow(k,compact=false){return compact?`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td>${cellText(k.metric)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td></tr>`:`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td><b>${cellText(k.metric)}</b><br><small>${cellText(k.scope)}</small></td><td>${formatKri(k)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td><td>${cellText(k.state)}</td><td>${num(k.affected)}</td><td>${cellText(k.owner)}</td></tr>`}
+function bindKriRows(){
+  document.querySelectorAll('[data-kri]').forEach(r=>{
+    r.onclick=()=>showEvidence(r.dataset.kri);
+    r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showEvidence(r.dataset.kri)}};
+  });
+}
+function renderKri(){const rows=filteredKri();if(evidenceDetail.dataset.kriSelected&&!rows.some(k=>k.id===evidenceDetail.dataset.kriSelected))clearEvidence();document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';document.getElementById('executive-kri').innerHTML=rows.filter(k=>k.status!=='GREEN').slice(0,5).map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;bindKriRows()}
+const evidenceDetail=document.getElementById('evidence-detail');
+const emptyEvidence=evidenceDetail.innerHTML;
+function showEvidence(id){
+  const k=kriData.find(x=>x.id===id);
+  if(!k)return;
+  evidenceDetail.dataset.kriSelected=id;
+  evidenceDetail.replaceChildren();
+  const title=document.createElement('b');
+  title.textContent=k.id+' | '+k.metric;
+  evidenceDetail.append(title);
+  function field(label,value){
+    const row=document.createElement('div'),name=document.createElement('strong');
+    name.textContent=label;
+    row.append(name,document.createTextNode(' '+value));
+    evidenceDetail.append(row);
+  }
+  const number=v=>formatKri(k,v);
+  const above=k.direction==='higher_bad';
+  field('Measurement period:', k.period);
+  field('Prior comparison:', k.priorPeriod?k.priorPeriod+' · '+number(k.priorValue):'Not available (static snapshot)');
+  field('Now:', number(k.value)+' · '+k.status);
+  field('Green / Red thresholds:', (above?'≤ ': '≥ ')+number(k.green)+' / '+(above?'> ':'< ')+number(k.amber));
+  field('Owner:', k.owner);
+  field('Source:', k.scope);
+  field('Impact method:', k.impact);
+  field('Boundary:', k.boundary);
+  if(k.escalation){
+    const a=k.escalation;
+    field('Linked alert / action:', a.id+' / '+a.action+' · '+a.status);
+    field('Historical due date:', a.due);
+    field('Recommended action:', a.instruction);
+  }else{
+    field('Linked alert / action:', 'No open alert in the frozen snapshot');
+  }
+  const link=document.createElement('a');
+  link.href='../../outputs/kri_status_summary.csv';
+  link.textContent='Download aggregate KRI evidence';
+  evidenceDetail.append(link);
+  if(k.escalation){
+    const actions=document.createElement('a');
+    actions.href='../../outputs/management_action_summary.csv';
+    actions.textContent='Download management action register';
+    evidenceDetail.append(document.createElement('br'),actions);
+  }
+  if(innerWidth<=1120)document.getElementById('filters').classList.add('open');
+}
+function clearEvidence(){
+  evidenceDetail.innerHTML=emptyEvidence;
+  delete evidenceDetail.dataset.kriSelected;
+}
 function renderGrades(){const max=Math.max(...grades.map(g=>g.n));document.getElementById('grade-bars').innerHTML=grades.map(g=>`<div class="bar-row"><span>${g.g}</span><div class="bar-track"><i style="width:${g.n/max*100}%;background:${g.g[0]==='D'||g.g[0]==='E'?'var(--red)':'var(--blue)'}"></i></div><b>${num(g.n)}</b><em>${pct(g.bad)}</em></div>`).join('')}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const view=document.getElementById(id);document.getElementById('report-title').textContent=view.dataset.title;history.replaceState(null,'','?view='+id);scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));policyFilter.onchange=renderPolicy;statusFilter.onchange=renderKri;ownerFilter.onchange=renderKri;
 document.getElementById('filter-toggle').onclick=()=>document.getElementById('filters').classList.add('open');document.getElementById('filters-close').onclick=()=>document.getElementById('filters').classList.remove('open');
-document.getElementById('reset-btn').onclick=()=>{policyFilter.value='scenario_1_recommended_20';statusFilter.value='ALL';ownerFilter.value='ALL';document.getElementById('evidence-detail').innerHTML='<b>No KRI selected</b>Click a KRI row to inspect source scope, impact method and claim boundary.';renderPolicy();renderKri()};
+document.getElementById('reset-btn').onclick=()=>{policyFilter.value='scenario_1_recommended_20';statusFilter.value='ALL';ownerFilter.value='ALL';clearEvidence();renderPolicy();renderKri()};
 initPolicyRows();renderPolicy();renderGrades();renderKri();const requested=new URLSearchParams(location.search).get('view');if(requested&&document.getElementById(requested))showView(requested);
 </script>
 <script src="../../assets/translations-vi.js"></script>
+<script src="../../assets/kri-translations-vi.js"></script>
 <script src="../../assets/i18n.js"></script>
 </body>
 </html>
