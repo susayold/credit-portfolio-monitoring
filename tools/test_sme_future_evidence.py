@@ -1,8 +1,14 @@
 """Offline in-memory reproduction. All customers, rows and amounts are invented."""
-from contextlib import closing
-import sqlite3
-import unittest
+from contextlib import closing, contextmanager
+import csv
+import importlib.util
+import io
 from pathlib import Path
+import sqlite3
+import sys
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
 
 
 SQL_ROOT = Path(__file__).resolve().parents[1] / "cases" / "sme-credit-risk-data-mart" / "sql"
@@ -82,6 +88,38 @@ OLD_RESTATED = {"AFTER-RESTATED": "AFTER_CUTOFF", "REPAY-V1": "SUPERSEDED",
                 "REPAY-V1-REPLAY": "SUPERSEDED"}
 
 
+
+class MemoryExports(dict):
+    """Path-like destination for the actual case CSV exporter; no files written."""
+
+    def mkdir(self, *, parents, exist_ok):
+        if not (parents and exist_ok):
+            raise AssertionError("Unexpected export destination request")
+
+    def __truediv__(self, name):
+        @contextmanager
+        def open_text(mode, *, encoding, newline):
+            if name not in {"snapshots.csv", "close_summary.csv", "evidence.csv", "group_exposure.csv"}:
+                raise AssertionError(f"Unexpected export file: {name}")
+            if (mode, encoding, newline) != ("w", "utf-8", ""):
+                raise AssertionError("Unexpected CSV writer contract")
+            with io.StringIO(newline="") as buffer:
+                yield buffer
+                self[name] = buffer.getvalue()
+
+        return SimpleNamespace(open=open_text)
+
+
+def load_case_exporter():
+    directory = SQL_ROOT.parent
+    spec = importlib.util.spec_from_file_location("_sme_case_export_contract", directory / "build.py")
+    module = importlib.util.module_from_spec(spec)
+    # The case's script uses sibling imports. Resolve only this exact checkout's
+    # siblings during module load and leave the enclosing runner's path intact.
+    with patch.object(sys, "path", [str(directory), *sys.path]):
+        spec.loader.exec_module(module)
+    return module.export_data
+
 class EvidenceRegressionTest(unittest.TestCase):
     def test_trace_matches_economic_and_warehouse_cutoffs(self):
         with closing(fixture(SQL_ROOT)) as after:
@@ -106,6 +144,41 @@ class EvidenceRegressionTest(unittest.TestCase):
             ).fetchall())
             self.assertEqual([], after.execute(
                 "SELECT * FROM case_evidence WHERE snapshot_on='2026-11-27'").fetchall())
+
+
+    def test_exact_csv_export_preserves_evidence_columns_and_signed_amount(self):
+        exporter = load_case_exporter()
+        destination = MemoryExports()
+        with closing(fixture(SQL_ROOT)) as db:
+            exporter(db, destination)
+            self.assertEqual(REFERENCE, one_fixture_receipt(db))
+        self.assertEqual(set(destination),
+                         {"snapshots.csv", "close_summary.csv", "evidence.csv", "group_exposure.csv"})
+        reader = csv.DictReader(io.StringIO(destination["evidence.csv"], newline=""))
+        self.assertEqual(reader.fieldnames, [
+            "snapshot_key", "snapshot_on", "edition", "facility_id", "source_row",
+            "event_id", "version", "draw_id", "posted_on", "ingested_at",
+            "kind", "principal_vnd", "evidence_status",
+        ])
+        rows = list(reader)
+        self.assertEqual([(r["edition"], r["source_row"], r["evidence_status"]) for r in rows], [
+            ("ORIGINAL", "REPAY-V1", "INCLUDED"),
+            ("ORIGINAL", "REPAY-V1-REPLAY", "DUPLICATE_REPLAY"),
+            ("ORIGINAL", "AFTER-RESTATED", "AFTER_CUTOFF"),
+            ("RESTATED", "REPAY-V1", "SUPERSEDED"),
+            ("RESTATED", "REPAY-V1-REPLAY", "SUPERSEDED"),
+            ("RESTATED", "AFTER-RESTATED", "AFTER_CUTOFF"),
+            ("RESTATED", "REPAY-V2", RATIONALE),
+        ])
+        self.assertEqual({k: rows[-1][k] for k in (
+            "snapshot_key", "facility_id", "event_id", "version", "draw_id",
+            "posted_on", "ingested_at", "kind", "principal_vnd",
+        )}, {
+            "snapshot_key": f"{SNAPSHOT}|RESTATED|{FACILITY}", "facility_id": FACILITY,
+            "event_id": "SYNTH-REPAY", "version": "2", "draw_id": "SYNTH-D",
+            "posted_on": "2026-12-01", "ingested_at": "2026-12-02T00:00:00Z",
+            "kind": "REPAY", "principal_vnd": str(-12*B),
+        })
 
     def test_winner_received_exactly_at_cutoff_is_visible(self):
         with closing(fixture(SQL_ROOT, v2_seen=RESTATED)) as db:
