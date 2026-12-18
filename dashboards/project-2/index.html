@@ -13,7 +13,7 @@
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:14px}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:15px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:14px;margin:0 0 4px}.panel .sub{font-size:10px;color:var(--muted);margin:0 0 14px}.section-label{font-size:10px;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:7px}.insight{border-left:4px solid var(--teal);background:#edf7f5;padding:13px 14px;font-size:12px;line-height:1.55}.insight strong{color:var(--deep)}
 .table-wrap{overflow:auto;border:1px solid var(--line);background:#fff}.table-wrap table{border-collapse:collapse;width:100%;min-width:650px;font-size:11px}.table-wrap th{text-align:left;padding:9px 10px;color:#5d6d72;background:#edf2f3;border-bottom:1px solid #bdcbce;position:sticky;top:0}.table-wrap td{padding:9px 10px;border-bottom:1px solid #e1e8e9;vertical-align:top}.table-wrap tbody tr:hover{background:#f1f7f6}.table-wrap tbody tr.clickable{cursor:pointer}.status{display:inline-block;min-width:51px;text-align:center;padding:3px 5px;border-radius:3px;font-size:9px;font-weight:850}.status.RED{background:#f5dada;color:#8d2929}.status.AMBER,.status.MONITOR{background:#faebc8;color:#785207}.status.GREEN{background:#dcecdf;color:#2e6640}
 .bar-list{display:grid;gap:10px}.bar-row{display:grid;grid-template-columns:90px minmax(80px,1fr) 80px 62px;gap:8px;align-items:center;font-size:10px}.bar-track,.stack{height:12px;background:#e6ecee;overflow:hidden;border-radius:2px}.bar-track i{display:block;height:100%;background:var(--blue)}.bar-row b{text-align:right}.bar-row em{text-align:right;color:var(--muted);font-style:normal}.stack{display:flex;height:20px}.stack .approve{background:var(--green)}.stack .review{background:var(--amber)}.stack .decline{background:var(--red)}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:10px}.legend i{display:inline-block;width:9px;height:9px;margin-right:4px}.legend .approve{background:var(--green)}.legend .review{background:var(--amber)}.legend .decline{background:var(--red)}
-.chart{width:100%;height:180px;display:block}.chart .gridline{stroke:#e0e7e8;stroke-width:1}.chart .line{fill:none;stroke:var(--blue);stroke-width:4}.chart .line.amber{stroke:var(--amber)}.chart text{font-size:10px;fill:#6a797e}.threshold{margin:11px 0}.threshold-head{display:flex;justify-content:space-between;font-size:10px;margin-bottom:5px}.threshold-track{position:relative;height:8px;background:#dce8df}.threshold-track:before{content:"";position:absolute;left:50%;right:25%;height:100%;background:#f5e5bc}.threshold-track:after{content:"";position:absolute;left:75%;right:0;height:100%;background:#f2d0d0}.threshold-track i{position:absolute;width:2px;height:17px;top:-4px;background:var(--deep)}
+.chart{width:100%;height:180px;display:block}.chart .gridline{stroke:#e0e7e8;stroke-width:1}.chart .line{fill:none;stroke:var(--blue);stroke-width:4}.chart .line.amber{stroke:var(--amber)}.chart text{font-size:10px;fill:#6a797e}.threshold{margin:11px 0}.threshold-head{display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:10px;margin-bottom:5px}.threshold-head b{flex-shrink:0}.threshold-boundaries{font-size:10px;color:var(--muted);margin:7px 0 0}.threshold-track{position:relative;height:8px;background:#dce8df}.threshold-track:before{content:"";position:absolute;left:var(--green-end);right:calc(100% - var(--red-start));height:100%;background:#f5e5bc}.threshold-track:after{content:"";position:absolute;left:var(--red-start);right:0;height:100%;background:#f2d0d0}.threshold-track i{position:absolute;width:2px;height:17px;top:-4px;background:var(--deep)}
 .decision-band{display:grid;grid-template-columns:190px 1fr;gap:16px;background:var(--deep);color:#fff;padding:16px;margin-top:12px}.decision-band small{color:#9fc5c8;text-transform:uppercase;font-weight:800}.decision-band strong{display:block;font-size:17px;margin-top:6px}.decision-band p{margin:0;color:#d3e1e3;font-size:12px;line-height:1.55}.policy-table tr.active{background:#e5f3f0}.allocation{margin:15px 0}.allocation .stack{height:32px}.allocation-labels{display:flex;justify-content:space-between;font-size:10px;margin-top:6px;color:var(--muted)}
 .filters{background:#fff;border-left:1px solid var(--line);padding:18px 15px;position:sticky;top:0;height:100vh;overflow:auto}.filters h2{font-size:15px;margin:0 0 3px}.filters>p{font-size:10px;color:var(--muted);margin:0 0 17px}.filter-block{border-top:1px solid var(--line);padding:13px 0}.filter-block label{display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px}.filter-block select{width:100%;border:1px solid #bdcace;background:#fff;border-radius:4px;padding:8px;color:var(--ink);font-size:11px}.filter-block .note{font-size:10px;color:var(--muted);line-height:1.45;margin-top:7px}.evidence-detail{background:#edf3f4;border-left:3px solid var(--blue);padding:10px;margin-top:8px;font-size:10px;line-height:1.45}.evidence-detail b{display:block;color:var(--deep);margin-bottom:4px}.filters-close{display:none}
 .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evidence-item{border-left:3px solid var(--green);background:#f1f7f3;padding:12px}.evidence-item b{display:block;font-size:20px}.evidence-item span{font-size:10px;color:var(--muted)}.boundary{border-left-color:var(--amber);background:#fff8ea}.footer{font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px;display:flex;justify-content:space-between;gap:14px}.footer a{color:var(--teal);font-weight:700;text-decoration:none}
@@ -56,7 +56,7 @@
     </div>
     <div class="grid">
       <div class="panel span-7"><div class="section-label">Risk trajectory</div><h3>Eligible-period observed bad-rate trend</h3><p class="sub">Matured outcomes only; immature cohorts remain not assessable.</p><svg class="chart" viewBox="0 0 720 180" role="img" aria-label="Observed bad-rate trend"><line class="gridline" x1="20" y1="145" x2="700" y2="145"/><line class="gridline" x1="20" y1="85" x2="700" y2="85"/><polyline class="line" points="20,48 60,59 100,90 140,137 180,102 220,88 260,131 300,121 340,126 380,110 420,106 460,112 500,104 540,128 580,87 620,142 660,151 700,139"/><circle cx="700" cy="139" r="5" fill="#b44343"/><text x="20" y="18">Maximum 26.6%</text><text x="628" y="171">Latest 21.35%</text></svg></div>
-      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Open risk signals</h3><p class="sub">Click a row for evidence and ownership.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
+      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Historical alert summary</h3><p class="sub">Click a row for evidence and ownership.</p><p class="sub"><span>Showing</span> <strong id="executive-shown">—</strong> <span>of</span> <strong id="executive-matching">—</strong> <span>non-Green signals matching the filters (at most five).</span></p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
     </div>
     <div class="insight"><strong>Risk assessment:</strong> The portfolio signal is adverse, but the correct first action is grade/FICO/DTI/purpose decomposition and a controlled policy pilot. A blanket cutoff move would reduce straight-through approval by 30.32pp and increase manual-review workload by about 150%.</div>
   </section>
@@ -72,7 +72,7 @@
     <div class="view-head"><div class="view-number">03</div><div><h2>Model Risk Monitoring</h2><p>Ranking, calibration and population stability for the frozen Credit Risk Decision Engine scorecard.</p></div></div>
     <div class="disclosure"><b>Frozen model:</b><span>Credit Portfolio Monitoring evaluates the frozen scorecard and does not retrain it. AUC 0.597 is moderate/weak ranking evidence, not a strong-model claim.</span></div>
     <div class="kpis"><article class="kpi warn"><h3>AUC</h3><div class="value">0.597</div><small>-0.013 vs prior | monitor</small></article><article class="kpi warn"><h3>KS</h3><div class="value">0.138</div><small>-0.026 vs prior</small></article><article class="kpi warn"><h3>PD PSI</h3><div class="value">0.127</div><small>Amber | 0.25 formal review trigger</small></article><article class="kpi good"><h3>Calibration gap</h3><div class="value">0.029</div><small>Within 0.03 Green boundary</small></article></div>
-    <div class="grid"><div class="panel span-6"><div class="section-label">Governed thresholds</div><h3>Current position against appetite</h3><div class="threshold"><div class="threshold-head"><span>PD PSI</span><b>0.127</b></div><div class="threshold-track"><i style="left:50.8%"></i></div></div><div class="threshold"><div class="threshold-head"><span>Calibration gap</span><b>0.029</b></div><div class="threshold-track"><i style="left:57.8%"></i></div></div><div class="threshold"><div class="threshold-head"><span>Observed bad rate</span><b>0.214</b></div><div class="threshold-track"><i style="left:85.4%"></i></div></div><div class="legend"><span><i style="background:#dce8df"></i>Green</span><span><i style="background:#f5e5bc"></i>Amber</span><span><i style="background:#f2d0d0"></i>Red</span></div></div><div class="panel span-6"><div class="section-label">Feature drift</div><h3>Current PSI drivers</h3><div class="bar-list"><div class="bar-row"><span>FICO</span><div class="bar-track"><i style="width:80%;background:var(--amber)"></i></div><b>0.160</b><em>Amber</em></div><div class="bar-row"><span>PD</span><div class="bar-track"><i style="width:63.5%;background:var(--amber)"></i></div><b>0.127</b><em>Amber</em></div><div class="bar-row"><span>Score points</span><div class="bar-track"><i style="width:61%;background:var(--amber)"></i></div><b>0.122</b><em>Amber</em></div><div class="bar-row"><span>Loan amount</span><div class="bar-track"><i style="width:29.5%;background:var(--green)"></i></div><b>0.059</b><em>Green</em></div><div class="bar-row"><span>DTI</span><div class="bar-track"><i style="width:17.5%;background:var(--green)"></i></div><b>0.035</b><em>Green</em></div></div></div></div>
+    <div class="grid"><div class="panel span-6"><div class="section-label">Governed thresholds</div><h3>Historical threshold positions</h3><p class="sub">Each metric has its own scale and uses its recorded thresholds.</p><div id="model-thresholds"></div><div class="legend"><span><i style="background:#dce8df"></i>Green</span><span><i style="background:#f5e5bc"></i>Amber</span><span><i style="background:#f2d0d0"></i>Red</span></div></div><div class="panel span-6"><div class="section-label">Feature drift</div><h3>Current PSI drivers</h3><div class="bar-list"><div class="bar-row"><span>FICO</span><div class="bar-track"><i style="width:80%;background:var(--amber)"></i></div><b>0.160</b><em>Amber</em></div><div class="bar-row"><span>PD</span><div class="bar-track"><i style="width:63.5%;background:var(--amber)"></i></div><b>0.127</b><em>Amber</em></div><div class="bar-row"><span>Score points</span><div class="bar-track"><i style="width:61%;background:var(--amber)"></i></div><b>0.122</b><em>Amber</em></div><div class="bar-row"><span>Loan amount</span><div class="bar-track"><i style="width:29.5%;background:var(--green)"></i></div><b>0.059</b><em>Green</em></div><div class="bar-row"><span>DTI</span><div class="bar-track"><i style="width:17.5%;background:var(--green)"></i></div><b>0.035</b><em>Green</em></div></div></div></div>
     <div class="insight"><strong>Risk assessment:</strong> Heightened monthly monitoring and feature-level diagnosis are justified. Automatic recalibration is not. Escalate to formal review only if PSI exceeds 0.25, performance deterioration persists, or a documented model-risk trigger is breached.</div>
   </section>
 
@@ -93,8 +93,8 @@
 
   <section class="view" id="governance" data-title="EWS and Governance">
     <div class="view-head"><div class="view-number">06</div><div><h2>EWS, Actions and Governance</h2><p>Threshold state, accountable ownership, impact and evidence-based closure.</p></div></div>
-    <div class="kpis"><article class="kpi risk"><h3>Red indicators</h3><div class="value" id="red-count">6</div><small>Persistent and static-review signals</small></article><article class="kpi warn"><h3>Amber indicators</h3><div class="value" id="amber-count">1</div><small>Heightened monitoring</small></article><article class="kpi"><h3>Named owners</h3><div class="value">8</div><small>Accountable risk/control functions</small></article><article class="kpi good"><h3>Closure standard</h3><div class="value">100%</div><small>Owner + criteria + evidence required</small></article></div>
-    <div class="table-wrap"><table><thead><tr><th>KRI</th><th>Metric</th><th>Current</th><th>Status</th><th>State</th><th>Affected</th><th>Owner</th></tr></thead><tbody id="kri-rows"></tbody></table></div>
+    <div class="kpis"><article class="kpi risk"><h3>Red indicators</h3><div class="value" id="red-count">6</div><small>Persistent and static-review signals</small></article><article class="kpi warn"><h3>Amber indicators</h3><div class="value" id="amber-count">1</div><small>Heightened monitoring</small></article><article class="kpi"><h3>Named owners shown</h3><div class="value" id="visible-owner-count">—</div><small>Distinct owners in filtered rows</small></article><article class="kpi good"><h3>Closure standard</h3><div class="value">100%</div><small>Owner + criteria + evidence required</small></article></div>
+    <p class="sub">Status and owner filters apply to the counts and rows. The closure standard is a requirement, not a completion rate.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Metric</th><th>Current</th><th>Status</th><th>State</th><th>Affected</th><th>Owner</th></tr></thead><tbody id="kri-rows"></tbody></table></div>
     <div class="insight" style="margin-top:14px"><strong>Risk assessment:</strong> A breach is not an action. Each material signal must have a decision owner, quantified treatment, acceptance criteria and objective closure artifact. Static proxy overlays remain review items until a time series exists.</div>
   </section>
 
@@ -112,11 +112,12 @@
   <div class="filter-block"><label for="policy-filter">Policy scenario</label><select id="policy-filter"></select><div class="note">Updates policy KPIs, allocation and recommendation.</div></div>
   <div class="filter-block"><label for="status-filter">KRI status</label><select id="status-filter"><option value="ALL">All statuses</option><option value="RED">Red</option><option value="AMBER">Amber</option><option value="GREEN">Green</option></select></div>
   <div class="filter-block"><label for="owner-filter">Risk owner</label><select id="owner-filter"><option value="ALL">All owners</option></select></div>
-  <div class="filter-block"><label>Selected evidence</label><div class="evidence-detail" id="evidence-detail"><b>No KRI selected</b>Click a KRI row to inspect source scope, impact method and claim boundary.</div></div>
-  <div class="filter-block"><label>Period controls</label><select disabled><option>2017-12 (latest eligible observed)</option></select><div class="note">The period is frozen because the public package is a governed historical monitoring snapshot.</div></div>
+  <div class="filter-block"><label>Selected evidence</label><div class="evidence-detail" id="evidence-detail" aria-live="polite"><b>No KRI selected</b>Select a KRI to inspect its measurement period, trigger and action.</div></div>
+  <div class="filter-block" id="observed-period-reference"><label for="observed-asof">Observed outcomes reference</label><select id="observed-asof" disabled><option>2017-12 (latest eligible observed)</option></select><div class="note">Not a date filter. Other indicators can have different measurement periods; check the selected evidence.</div></div>
 </aside>
 </div>
 
+<script src="../../assets/kri-evidence.js"></script>
 <script>
 const policyData=[
 {id:'baseline_current_25',label:'Baseline current 25%',approve:.7979010794,review:.2020989206,decline:0,bad:.1763919861,capture:.3019550466,el:0},
@@ -125,36 +126,128 @@ const policyData=[
 {id:'scenario_3_overlay_20',label:'Scenario 3 overlay 20%',approve:.4916079568,review:.5083920432,decline:0,bad:.1460588860,capture:.6438750706,el:.5029919113},
 {id:'scenario_4_decline_threshold_30',label:'Scenario 4 decline threshold 30%',approve:.4947159202,review:.4041676442,decline:.1011164356,bad:.1464246810,capture:.6407261053,el:.4995782670}
 ];
-const kriData=[
-{id:'KRI-001',metric:'Observed bad rate',value:.2135390742,status:'RED',state:'PERSISTENT',affected:10045,owner:'Portfolio Risk',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Excess bad rate above Green boundary x exposure x average LGD',boundary:'Matured accepted/booked outcomes only'},
-{id:'KRI-002',metric:'30+ DPD rate',value:.1233396584,status:'RED',state:'PERSISTENT',affected:130,owner:'Collections',scope:'Credit Portfolio Monitoring synthetic controls',impact:'Synthetic delinquent accounts and balance; no observed loss estimate',boundary:'Controls-testing servicing layer only'},
-{id:'KRI-003',metric:'PD PSI',value:.1270225257,status:'AMBER',state:'PERSISTENT',affected:10045,owner:'Model Risk',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Drift trigger; not directly monetised',boundary:'Fixed development bins'},
-{id:'KRI-004',metric:'Absolute calibration gap',value:.0288835023,status:'GREEN',state:'STABLE_GREEN',affected:10045,owner:'Model Owner',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Absolute PD gap x exposure x average LGD',boundary:'Latest eligible matured period'},
-{id:'KRI-005',metric:'Policy exception rate',value:.0506024096,status:'RED',state:'PERSISTENT',affected:63,owner:'Credit Policy',scope:'Risk System Rule Implementation / Credit Portfolio Monitoring simulation',impact:'Exception accounts x 10-minute handling-time assumption',boundary:'Historical booked-account routing simulation'},
-{id:'KRI-006',metric:'Stage 2 proxy share',value:.4829979739,status:'RED',state:'STATIC_REVIEW',affected:90111,owner:'Credit Risk',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Stage 2 proxy accounts, EAD and weighted ECL',boundary:'No observed production SICR trigger'},
-{id:'KRI-007',metric:'Downside ECL uplift',value:.5385113993,status:'RED',state:'STATIC_REVIEW',affected:186566,owner:'Finance Risk',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Downside ECL minus base ECL',boundary:'Frozen point-in-time scenario snapshot'},
-{id:'KRI-008',metric:'Critical control precision',value:.0131578947,status:'RED',state:'STATIC_REVIEW',affected:152,owner:'Fraud Strategy',scope:'Fraud Detection, Controls & Operational Risk synthetic controls',impact:'Critical alerts minus synthetic fraud-label hits',boundary:'Synthetic workflow; not live payment outcomes'}
+const kriWording=[
+{id:'KRI-001',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Excess bad rate above Green boundary x exposure x average LGD',boundary:'Matured accepted/booked outcomes only'},
+{id:'KRI-002',scope:'Credit Portfolio Monitoring synthetic controls',impact:'Synthetic delinquent accounts and balance; no observed loss estimate',boundary:'Controls-testing servicing layer only'},
+{id:'KRI-003',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Drift trigger; not directly monetised',boundary:'Fixed development bins'},
+{id:'KRI-004',scope:'Credit Risk Decision Engine / Risk System Rule Implementation observed evidence',impact:'Absolute PD gap x exposure x average LGD',boundary:'Latest eligible matured period'},
+{id:'KRI-005',scope:'Risk System Rule Implementation / Credit Portfolio Monitoring simulation',impact:'Exception accounts x 10-minute handling-time assumption',boundary:'Historical booked-account routing simulation'},
+{id:'KRI-006',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Stage 2 proxy accounts, EAD and weighted ECL',boundary:'No observed production SICR trigger'},
+{id:'KRI-007',scope:'IFRS 9-Style ECL & Stress Testing proxy',impact:'Downside ECL minus base ECL',boundary:'Frozen point-in-time scenario snapshot'},
+{id:'KRI-008',scope:'Fraud Detection, Controls & Operational Risk synthetic controls',impact:'Critical alerts minus synthetic fraud-label hits',boundary:'Synthetic workflow; not live payment outcomes'}
 ];
+const kriData=KRI_SOURCE_ROWS.map(row=>({...row,...kriWording.find(wording=>wording.id===row.id)}));
 const grades=[{g:'A - Low',n:134769,bad:.1080},{g:'B - Moderate',n:269536,bad:.1605},{g:'C - Watch',n:269536,bad:.2006},{g:'D - High',n:404304,bad:.2344},{g:'E - Very High',n:269536,bad:.3145}];
-const pct=(v,d=2)=>(v*100).toFixed(d)+'%';const num=v=>new Intl.NumberFormat('en-US').format(v);
+const pct=(v,d=2)=>(v*100).toFixed(d)+'%';const formatKri=(k,v=k.value)=>k.id==='KRI-003'?v.toFixed(4):pct(v);const num=v=>new Intl.NumberFormat('en-US').format(v);
 const policyFilter=document.getElementById('policy-filter'),statusFilter=document.getElementById('status-filter'),ownerFilter=document.getElementById('owner-filter');
 policyData.forEach(p=>policyFilter.add(new Option(p.label,p.id)));policyFilter.value='scenario_1_recommended_20';
 [...new Set(kriData.map(k=>k.owner))].sort().forEach(o=>ownerFilter.add(new Option(o,o)));
 function renderPolicy(){const p=policyData.find(x=>x.id===policyFilter.value)||policyData[0];document.getElementById('policy-name').textContent=p.label;document.getElementById('policy-approve').textContent=pct(p.approve);document.getElementById('policy-review').textContent=pct(p.review);document.getElementById('policy-decline').textContent=pct(p.decline);document.getElementById('policy-bad').textContent=pct(p.bad);document.getElementById('policy-capture').textContent=pct(p.capture);document.getElementById('policy-el').textContent=pct(p.el);document.getElementById('alloc-approve').style.width=pct(p.approve);document.getElementById('alloc-review').style.width=pct(p.review);document.getElementById('alloc-decline').style.width=pct(p.decline);document.querySelectorAll('#policy-rows tr').forEach(r=>r.classList.toggle('active',r.dataset.id===p.id));const verdict=document.getElementById('policy-verdict'),reason=document.getElementById('policy-rationale');if(p.id==='scenario_1_recommended_20'||p.id==='scenario_3_overlay_20'){verdict.textContent='PILOT WITH CAPACITY REDESIGN';reason.textContent='Risk selection improves, but approval falls about 30pp and manual review rises roughly 150% versus baseline. Pilot with queue capacity, SLA and stop-loss controls before rollout.'}else if(p.id==='scenario_2_conservative_15'){verdict.textContent='DO NOT ROLL OUT';reason.textContent='The risk reduction is strongest, but 70.56% manual review is operationally infeasible and approval loss exceeds appetite. Use as downside sensitivity only.'}else if(p.id==='scenario_4_decline_threshold_30'){verdict.textContent='CONTROLLED SENSITIVITY';reason.textContent='This creates a measurable decline population and tests routing, but still requires applicant-level validation, adverse-action controls and operations capacity.'}else{verdict.textContent='CURRENT BASELINE';reason.textContent='Baseline preserves approval and workload but retains the highest approved bad rate. It is the comparison policy, not the preferred future state.'}}
 function initPolicyRows(){document.getElementById('policy-rows').innerHTML=policyData.map(p=>`<tr class="clickable" data-id="${p.id}"><td><b>${p.label}</b></td><td>${pct(p.approve)}</td><td>${pct(p.review)}</td><td>${pct(p.decline)}</td><td>${pct(p.bad)}</td></tr>`).join('');document.querySelectorAll('#policy-rows tr').forEach(r=>r.onclick=()=>{policyFilter.value=r.dataset.id;renderPolicy()})}
 function filteredKri(){return kriData.filter(k=>(statusFilter.value==='ALL'||k.status===statusFilter.value)&&(ownerFilter.value==='ALL'||k.owner===ownerFilter.value))}
-function kriRow(k,compact=false){return compact?`<tr class="clickable" data-kri="${k.id}"><td>${k.id}</td><td>${k.metric}</td><td><span class="status ${k.status}">${k.status}</span></td></tr>`:`<tr class="clickable" data-kri="${k.id}"><td>${k.id}</td><td><b>${k.metric}</b><br><small>${k.scope}</small></td><td>${pct(k.value)}</td><td><span class="status ${k.status}">${k.status}</span></td><td>${k.state}</td><td>${num(k.affected)}</td><td>${k.owner}</td></tr>`}
-function bindKriRows(){document.querySelectorAll('[data-kri]').forEach(r=>r.onclick=()=>showEvidence(r.dataset.kri))}
-function renderKri(){const rows=filteredKri();document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';document.getElementById('executive-kri').innerHTML=rows.filter(k=>k.status!=='GREEN').slice(0,5).map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;bindKriRows()}
-function showEvidence(id){const k=kriData.find(x=>x.id===id);if(!k)return;document.getElementById('evidence-detail').innerHTML=`<b>${k.id} | ${k.metric}</b><strong>Owner:</strong> ${k.owner}<br><strong>Source:</strong> ${k.scope}<br><strong>Impact method:</strong> ${k.impact}<br><strong>Boundary:</strong> ${k.boundary}`;if(innerWidth<=1120)document.getElementById('filters').classList.add('open')}
+const cellText=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function kriRow(k,compact=false){return compact?`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td>${cellText(k.metric)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td></tr>`:`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td><b>${cellText(k.metric)}</b><br><small>${cellText(k.scope)}</small></td><td>${formatKri(k)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td><td>${cellText(k.state)}</td><td>${num(k.affected)}${k.id==='KRI-008'?' <small>critical alerts</small>':''}</td><td>${cellText(k.owner)}</td></tr>`}
+function bindKriRows(){
+  document.querySelectorAll('[data-kri]').forEach(r=>{
+    r.onclick=()=>showEvidence(r.dataset.kri);
+    r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showEvidence(r.dataset.kri)}};
+  });
+}
+function renderKri(){
+  const rows=filteredKri();
+  const nonGreen=rows.filter(k=>k.status!=='GREEN');
+  const summary=nonGreen.slice(0,5);
+  if(evidenceDetail.dataset.kriSelected&&!rows.some(k=>k.id===evidenceDetail.dataset.kriSelected))clearEvidence();
+  document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';
+  document.getElementById('executive-kri').innerHTML=summary.map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';
+  document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;
+  document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;
+  document.getElementById('visible-owner-count').textContent=new Set(rows.map(k=>k.owner)).size;
+  document.getElementById('executive-shown').textContent=summary.length;
+  document.getElementById('executive-matching').textContent=nonGreen.length;
+  bindKriRows();
+}
+const evidenceDetail=document.getElementById('evidence-detail');
+const emptyEvidence=evidenceDetail.innerHTML;
+function showEvidence(id){
+  const k=kriData.find(x=>x.id===id);
+  if(!k)return;
+  evidenceDetail.dataset.kriSelected=id;
+  evidenceDetail.replaceChildren();
+  const title=document.createElement('b');
+  title.textContent=k.id+' | '+k.metric;
+  evidenceDetail.append(title);
+  function field(label,value){
+    const row=document.createElement('div'),name=document.createElement('strong');
+    name.textContent=label;
+    row.append(name,document.createTextNode(' '+value));
+    evidenceDetail.append(row);
+  }
+  const number=v=>formatKri(k,v);
+  const above=k.direction==='higher_bad';
+  field('Measurement period:', k.period);
+  field('Prior comparison:', k.priorPeriod?k.priorPeriod+' · '+number(k.priorValue):'Not available (static snapshot)');
+  field('Recorded threshold state:', number(k.value)+' · '+k.status);
+  field('Green / Red thresholds:', (above?'≤ ': '≥ ')+number(k.green)+' / '+(above?'> ':'< ')+number(k.amber));
+  field('Owner:', k.owner);
+  field('Source:', k.scope);
+  field('Impact method:', k.impact);
+  field('Boundary:', k.boundary);
+  if(k.escalation){
+    const a=k.escalation;
+    field('Recorded alert / action:', a.id+' / '+a.action+' · '+a.status);
+    field('Historical due date:', a.due);
+    field('Recommended action:', a.instruction);
+  }else{
+    field('Recorded alert / action:', 'No open alert in the frozen snapshot');
+  }
+  const link=document.createElement('a');
+  link.href='../../outputs/kri_status_summary.csv';
+  link.textContent='Download aggregate KRI evidence';
+  evidenceDetail.append(link);
+  if(k.escalation){
+    const actions=document.createElement('a');
+    actions.href='../../outputs/management_action_summary.csv';
+    actions.textContent='Download management action register';
+    evidenceDetail.append(document.createElement('br'),actions);
+  }
+  if(innerWidth<=1120)document.getElementById('filters').classList.add('open');
+}
+function clearEvidence(){
+  evidenceDetail.innerHTML=emptyEvidence;
+  delete evidenceDetail.dataset.kriSelected;
+}
+function renderModelThresholds(){
+  const positions=[['KRI-003','PD PSI'],['KRI-004','Calibration gap'],['KRI-001','Observed bad rate']];
+  document.getElementById('model-thresholds').innerHTML=positions.map(([id, name])=>{
+    const k=kriData.find(row=>row.id===id);
+    // The three Model Risk metrics are non-negative and higher-is-worse.
+    // Leave room past both the Red cutoff and the largest displayed value.
+    const scale=Math.max(k.amber*1.25,k.value*1.05);
+    const offset=value=>pct(value/scale,6);
+    return `<div class="threshold" data-kri-threshold="${id}"><div class="threshold-head"><span>${name}</span><b>${formatKri(k)} <span class="status ${cellText(k.status)}">${cellText(k.status)}</span></b></div><div class="threshold-track" aria-hidden="true" style="--green-end:${offset(k.green)};--red-start:${offset(k.amber)}"><i style="left:${offset(k.value)}"></i></div><p class="threshold-boundaries"><strong>Measurement period:</strong> ${cellText(k.period)} · <strong>Green / Red thresholds:</strong> ≤ ${formatKri(k,k.green)} / &gt; ${formatKri(k,k.amber)}</p></div>`;
+  }).join('');
+}
 function renderGrades(){const max=Math.max(...grades.map(g=>g.n));document.getElementById('grade-bars').innerHTML=grades.map(g=>`<div class="bar-row"><span>${g.g}</span><div class="bar-track"><i style="width:${g.n/max*100}%;background:${g.g[0]==='D'||g.g[0]==='E'?'var(--red)':'var(--blue)'}"></i></div><b>${num(g.n)}</b><em>${pct(g.bad)}</em></div>`).join('')}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const view=document.getElementById(id);document.getElementById('report-title').textContent=view.dataset.title;history.replaceState(null,'','?view='+id);scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));policyFilter.onchange=renderPolicy;statusFilter.onchange=renderKri;ownerFilter.onchange=renderKri;
 document.getElementById('filter-toggle').onclick=()=>document.getElementById('filters').classList.add('open');document.getElementById('filters-close').onclick=()=>document.getElementById('filters').classList.remove('open');
-document.getElementById('reset-btn').onclick=()=>{policyFilter.value='scenario_1_recommended_20';statusFilter.value='ALL';ownerFilter.value='ALL';document.getElementById('evidence-detail').innerHTML='<b>No KRI selected</b>Click a KRI row to inspect source scope, impact method and claim boundary.';renderPolicy();renderKri()};
-initPolicyRows();renderPolicy();renderGrades();renderKri();const requested=new URLSearchParams(location.search).get('view');if(requested&&document.getElementById(requested))showView(requested);
+document.getElementById('reset-btn').onclick=()=>{policyFilter.value='scenario_1_recommended_20';statusFilter.value='ALL';ownerFilter.value='ALL';clearEvidence();renderPolicy();renderKri()};
+initPolicyRows();renderPolicy();renderGrades();renderModelThresholds();renderKri();const requested=new URLSearchParams(location.search).get('view');if(requested&&document.getElementById(requested))showView(requested);
 </script>
 <script src="../../assets/translations-vi.js"></script>
+<script src="../../assets/kri-translations-vi.js"></script>
+<script>
+window.PORTFOLIO_TRANSLATIONS_VI=Object.assign({},window.PORTFOLIO_TRANSLATIONS_VI,{
+  "Named owners shown": "Đầu mối phụ trách đang hiển thị",
+  "Distinct owners in filtered rows": "Số đầu mối khác nhau trong các dòng đã lọc",
+  "Showing": "Hiển thị",
+  "of": "trên",
+  "non-Green signals matching the filters (at most five).": "tín hiệu không Xanh khớp bộ lọc (tối đa năm).",
+  "critical alerts": "cảnh báo nghiêm trọng",
+  "Status and owner filters apply to the counts and rows. The closure standard is a requirement, not a completion rate.": "Bộ lọc trạng thái và đầu mối áp dụng cho số đếm và các dòng. Chuẩn đóng cảnh báo là yêu cầu, không phải tỷ lệ đã xử lý."
+});
+</script>
 <script src="../../assets/i18n.js"></script>
 </body>
 </html>
