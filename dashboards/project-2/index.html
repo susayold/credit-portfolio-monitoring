@@ -56,7 +56,7 @@
     </div>
     <div class="grid">
       <div class="panel span-7"><div class="section-label">Risk trajectory</div><h3>Eligible-period observed bad-rate trend</h3><p class="sub">Matured outcomes only; immature cohorts remain not assessable.</p><svg class="chart" viewBox="0 0 720 180" role="img" aria-label="Observed bad-rate trend"><line class="gridline" x1="20" y1="145" x2="700" y2="145"/><line class="gridline" x1="20" y1="85" x2="700" y2="85"/><polyline class="line" points="20,48 60,59 100,90 140,137 180,102 220,88 260,131 300,121 340,126 380,110 420,106 460,112 500,104 540,128 580,87 620,142 660,151 700,139"/><circle cx="700" cy="139" r="5" fill="#b44343"/><text x="20" y="18">Maximum 26.6%</text><text x="628" y="171">Latest 21.35%</text></svg></div>
-      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Open risk signals</h3><p class="sub">Click a row for evidence and ownership.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
+      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Historical alert summary</h3><p class="sub">Click a row for evidence and ownership.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
     </div>
     <div class="insight"><strong>Risk assessment:</strong> The portfolio signal is adverse, but the correct first action is grade/FICO/DTI/purpose decomposition and a controlled policy pilot. A blanket cutoff move would reduce straight-through approval by 30.32pp and increase manual-review workload by about 150%.</div>
   </section>
@@ -113,7 +113,7 @@
   <div class="filter-block"><label for="status-filter">KRI status</label><select id="status-filter"><option value="ALL">All statuses</option><option value="RED">Red</option><option value="AMBER">Amber</option><option value="GREEN">Green</option></select></div>
   <div class="filter-block"><label for="owner-filter">Risk owner</label><select id="owner-filter"><option value="ALL">All owners</option></select></div>
   <div class="filter-block"><label>Selected evidence</label><div class="evidence-detail" id="evidence-detail" aria-live="polite"><b>No KRI selected</b>Select a KRI to inspect its measurement period, trigger and action.</div></div>
-  <div class="filter-block"><label>Period controls</label><select disabled><option>2017-12 (latest eligible observed)</option></select><div class="note">The period is frozen because the public package is a governed historical monitoring snapshot.</div></div>
+  <div class="filter-block" id="observed-period-reference"><label for="observed-asof">Observed outcomes reference</label><select id="observed-asof" disabled><option>2017-12 (latest eligible observed)</option></select><div class="note">Not a date filter. Other indicators can have different measurement periods; check the selected evidence.</div></div>
 </aside>
 </div>
 
@@ -174,7 +174,7 @@ function showEvidence(id){
   const above=k.direction==='higher_bad';
   field('Measurement period:', k.period);
   field('Prior comparison:', k.priorPeriod?k.priorPeriod+' · '+number(k.priorValue):'Not available (static snapshot)');
-  field('Now:', number(k.value)+' · '+k.status);
+  field('Recorded threshold state:', number(k.value)+' · '+k.status);
   field('Green / Red thresholds:', (above?'≤ ': '≥ ')+number(k.green)+' / '+(above?'> ':'< ')+number(k.amber));
   field('Owner:', k.owner);
   field('Source:', k.scope);
@@ -182,11 +182,11 @@ function showEvidence(id){
   field('Boundary:', k.boundary);
   if(k.escalation){
     const a=k.escalation;
-    field('Linked alert / action:', a.id+' / '+a.action+' · '+a.status);
+    field('Recorded alert / action:', a.id+' / '+a.action+' · '+a.status);
     field('Historical due date:', a.due);
     field('Recommended action:', a.instruction);
   }else{
-    field('Linked alert / action:', 'No open alert in the frozen snapshot');
+    field('Recorded alert / action:', 'No open alert in the frozen snapshot');
   }
   const link=document.createElement('a');
   link.href='../../outputs/kri_status_summary.csv';

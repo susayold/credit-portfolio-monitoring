@@ -29,6 +29,11 @@ async function run() {
     assert.match(await evidence.textContent(), /2017-12.*2017-11.*0\.1270.*EWS-003 \/ ACT-003/s);
 
     await (await row('KRI-008')).click();
+    assert.match(await evidence.innerText(), /Recorded threshold state:\s+1\.32% · RED/);
+    assert.doesNotMatch(await evidence.innerText(), /\bNow:/);
+    const observedReference = page.locator('#observed-period-reference');
+    assert.match(await observedReference.innerText(), /Observed outcomes reference.*2017-12.*Not a date filter/si);
+    assert.equal(await observedReference.locator('select').isDisabled(), true);
     assert.match(await evidence.textContent(), /P5 frozen v1\.0\.1.*Not available \(static snapshot\).*≥ 5\.00% \/ < 2\.00%.*EWS-008 \/ ACT-008/s);
     for (const href of await evidence.locator('a').evaluateAll(links => links.map(a => a.href))) {
       assert.ok(fs.statSync(fileURLToPath(href)).isFile());
@@ -46,6 +51,8 @@ async function run() {
     await page.setViewportSize({width: 400, height: 900});
     await (await row('KRI-002')).click();
     await evidence.getByText('Kỳ đo lường:', {exact: true}).waitFor();
+    await evidence.getByText('Trạng thái ngưỡng ghi nhận:', {exact: true}).waitFor();
+    assert.match(await observedReference.innerText(), /Kỳ tham chiếu kết quả quan sát.*Đây không phải bộ lọc ngày/si);
     assert.match(await evidence.textContent(), /2020-10.*2020-09.*EWS-002 \/ ACT-002/s);
     assert.match(await page.locator('#filters').getAttribute('class'), /\bopen\b/);
     assert.deepEqual(errors, []);
