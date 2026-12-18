@@ -4,6 +4,8 @@ window.PORTFOLIO_TRANSLATIONS_VI=Object.assign({},window.PORTFOLIO_TRANSLATIONS_
   "Observed outcomes reference": "Kỳ tham chiếu kết quả quan sát",
   "Not a date filter. Other indicators can have different measurement periods; check the selected evidence.": "Đây không phải bộ lọc ngày. Chỉ số khác có thể có kỳ đo riêng; xem bằng chứng của chỉ số đã chọn.",
   "Historical alert summary": "Tóm tắt cảnh báo lịch sử",
+  "Historical threshold positions": "Đối chiếu ngưỡng tại kỳ lịch sử",
+  "Each metric has its own scale and uses its recorded thresholds.": "Mỗi chỉ số có thang đo riêng và dùng các ngưỡng đã ghi nhận.",
   "Prior comparison:": "Kỳ đối chiếu:",
   "Not available (static snapshot)": "Không có (ảnh chụp tại một thời điểm)",
   "Recorded threshold state:": "Trạng thái ngưỡng ghi nhận:",
