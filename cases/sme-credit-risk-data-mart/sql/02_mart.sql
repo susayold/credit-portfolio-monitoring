@@ -128,19 +128,40 @@ SELECT *,
 FROM totals;
 
 CREATE VIEW case_evidence AS
+WITH historical_evidence AS (
+    SELECT f.snapshot_key, f.snapshot_on, f.edition, f.facility_id, e.source_row,
+           e.event_id, e.version, e.draw_id, e.posted_on, e.ingested_at, e.kind, e.principal_vnd,
+           CASE WHEN a.event_id IS NOT NULL THEN 'INCLUDED'
+                WHEN e.ingested_at > f.cutoff_at THEN 'AFTER_CUTOFF'
+                WHEN EXISTS (
+                    SELECT 1 FROM event_feed v WHERE v.event_id=e.event_id
+                        AND v.ingested_at <= f.cutoff_at AND v.version > e.version
+                ) THEN 'SUPERSEDED'
+                ELSE 'DUPLICATE_REPLAY' END AS evidence_status
+    FROM facility_position f
+    JOIN draw d ON d.facility_id=f.facility_id
+    JOIN event_feed e ON e.draw_id=d.draw_id AND e.posted_on <= f.snapshot_on
+    LEFT JOIN known_events a ON a.snapshot_on=f.snapshot_on AND a.edition=f.edition
+                            AND a.source_row=e.source_row
+    WHERE f.is_close=1
+      AND (e.posted_on >= date(f.snapshot_on,'start of month') OR f.facility_id IN ('F001','F002','F003'))
+), superseded_context AS (
+    SELECT DISTINCT snapshot_key, event_id, draw_id FROM historical_evidence
+    WHERE evidence_status='SUPERSEDED'
+)
+SELECT * FROM historical_evidence
+UNION ALL
+-- Only explain an already displayed older row, with the one version the
+-- balance mart would select at this cutoff before testing the posting date.
 SELECT f.snapshot_key, f.snapshot_on, f.edition, f.facility_id, e.source_row,
        e.event_id, e.version, e.draw_id, e.posted_on, e.ingested_at, e.kind, e.principal_vnd,
-       CASE WHEN a.event_id IS NOT NULL THEN 'INCLUDED'
-            WHEN e.ingested_at > f.cutoff_at THEN 'AFTER_CUTOFF'
-            WHEN EXISTS (
-                SELECT 1 FROM event_feed v WHERE v.event_id=e.event_id
-                    AND v.ingested_at <= f.cutoff_at AND v.version > e.version
-            ) THEN 'SUPERSEDED'
-            ELSE 'DUPLICATE_REPLAY' END AS evidence_status
-FROM facility_position f
-JOIN draw d ON d.facility_id=f.facility_id
-JOIN event_feed e ON e.draw_id=d.draw_id AND e.posted_on <= f.snapshot_on
-LEFT JOIN known_events a ON a.snapshot_on=f.snapshot_on AND a.edition=f.edition
-                        AND a.source_row=e.source_row
-WHERE f.is_close=1
-  AND (e.posted_on >= date(f.snapshot_on,'start of month') OR f.facility_id IN ('F001','F002','F003'));
+       'SUPERSEDING_VERSION_POSTED_AFTER_SNAPSHOT' AS evidence_status
+FROM superseded_context h
+JOIN facility_position f USING(snapshot_key)
+JOIN event_feed e ON e.source_row = (
+    SELECT v.source_row FROM event_feed v
+    WHERE v.event_id=h.event_id AND v.ingested_at <= f.cutoff_at
+    ORDER BY v.version DESC, v.ingested_at, v.source_row
+    LIMIT 1
+)
+WHERE e.posted_on > f.snapshot_on AND e.draw_id=h.draw_id;
