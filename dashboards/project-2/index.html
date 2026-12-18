@@ -56,7 +56,7 @@
     </div>
     <div class="grid">
       <div class="panel span-7"><div class="section-label">Risk trajectory</div><h3>Eligible-period observed bad-rate trend</h3><p class="sub">Matured outcomes only; immature cohorts remain not assessable.</p><svg class="chart" viewBox="0 0 720 180" role="img" aria-label="Observed bad-rate trend"><line class="gridline" x1="20" y1="145" x2="700" y2="145"/><line class="gridline" x1="20" y1="85" x2="700" y2="85"/><polyline class="line" points="20,48 60,59 100,90 140,137 180,102 220,88 260,131 300,121 340,126 380,110 420,106 460,112 500,104 540,128 580,87 620,142 660,151 700,139"/><circle cx="700" cy="139" r="5" fill="#b44343"/><text x="20" y="18">Maximum 26.6%</text><text x="628" y="171">Latest 21.35%</text></svg></div>
-      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Historical alert summary</h3><p class="sub">Click a row for evidence and ownership.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
+      <div class="panel span-5"><div class="section-label">Management queue</div><h3>Historical alert summary</h3><p class="sub">Click a row for evidence and ownership.</p><p class="sub"><span>Showing</span> <strong id="executive-shown">—</strong> <span>of</span> <strong id="executive-matching">—</strong> <span>non-Green signals matching the filters (at most five).</span></p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Signal</th><th>Status</th></tr></thead><tbody id="executive-kri"></tbody></table></div></div>
     </div>
     <div class="insight"><strong>Risk assessment:</strong> The portfolio signal is adverse, but the correct first action is grade/FICO/DTI/purpose decomposition and a controlled policy pilot. A blanket cutoff move would reduce straight-through approval by 30.32pp and increase manual-review workload by about 150%.</div>
   </section>
@@ -93,8 +93,8 @@
 
   <section class="view" id="governance" data-title="EWS and Governance">
     <div class="view-head"><div class="view-number">06</div><div><h2>EWS, Actions and Governance</h2><p>Threshold state, accountable ownership, impact and evidence-based closure.</p></div></div>
-    <div class="kpis"><article class="kpi risk"><h3>Red indicators</h3><div class="value" id="red-count">6</div><small>Persistent and static-review signals</small></article><article class="kpi warn"><h3>Amber indicators</h3><div class="value" id="amber-count">1</div><small>Heightened monitoring</small></article><article class="kpi"><h3>Named owners</h3><div class="value">8</div><small>Accountable risk/control functions</small></article><article class="kpi good"><h3>Closure standard</h3><div class="value">100%</div><small>Owner + criteria + evidence required</small></article></div>
-    <div class="table-wrap"><table><thead><tr><th>KRI</th><th>Metric</th><th>Current</th><th>Status</th><th>State</th><th>Affected</th><th>Owner</th></tr></thead><tbody id="kri-rows"></tbody></table></div>
+    <div class="kpis"><article class="kpi risk"><h3>Red indicators</h3><div class="value" id="red-count">6</div><small>Persistent and static-review signals</small></article><article class="kpi warn"><h3>Amber indicators</h3><div class="value" id="amber-count">1</div><small>Heightened monitoring</small></article><article class="kpi"><h3>Named owners shown</h3><div class="value" id="visible-owner-count">—</div><small>Distinct owners in filtered rows</small></article><article class="kpi good"><h3>Closure standard</h3><div class="value">100%</div><small>Owner + criteria + evidence required</small></article></div>
+    <p class="sub">Status and owner filters apply to the counts and rows. The closure standard is a requirement, not a completion rate.</p><div class="table-wrap"><table><thead><tr><th>KRI</th><th>Metric</th><th>Current</th><th>Status</th><th>State</th><th>Affected</th><th>Owner</th></tr></thead><tbody id="kri-rows"></tbody></table></div>
     <div class="insight" style="margin-top:14px"><strong>Risk assessment:</strong> A breach is not an action. Each material signal must have a decision owner, quantified treatment, acceptance criteria and objective closure artifact. Static proxy overlays remain review items until a time series exists.</div>
   </section>
 
@@ -146,14 +146,27 @@ function renderPolicy(){const p=policyData.find(x=>x.id===policyFilter.value)||p
 function initPolicyRows(){document.getElementById('policy-rows').innerHTML=policyData.map(p=>`<tr class="clickable" data-id="${p.id}"><td><b>${p.label}</b></td><td>${pct(p.approve)}</td><td>${pct(p.review)}</td><td>${pct(p.decline)}</td><td>${pct(p.bad)}</td></tr>`).join('');document.querySelectorAll('#policy-rows tr').forEach(r=>r.onclick=()=>{policyFilter.value=r.dataset.id;renderPolicy()})}
 function filteredKri(){return kriData.filter(k=>(statusFilter.value==='ALL'||k.status===statusFilter.value)&&(ownerFilter.value==='ALL'||k.owner===ownerFilter.value))}
 const cellText=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function kriRow(k,compact=false){return compact?`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td>${cellText(k.metric)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td></tr>`:`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td><b>${cellText(k.metric)}</b><br><small>${cellText(k.scope)}</small></td><td>${formatKri(k)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td><td>${cellText(k.state)}</td><td>${num(k.affected)}</td><td>${cellText(k.owner)}</td></tr>`}
+function kriRow(k,compact=false){return compact?`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td>${cellText(k.metric)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td></tr>`:`<tr class="clickable" tabindex="0" data-kri="${cellText(k.id)}"><td>${cellText(k.id)}</td><td><b>${cellText(k.metric)}</b><br><small>${cellText(k.scope)}</small></td><td>${formatKri(k)}</td><td><span class="status ${cellText(k.status)}">${cellText(k.status)}</span></td><td>${cellText(k.state)}</td><td>${num(k.affected)}${k.id==='KRI-008'?' <small>critical alerts</small>':''}</td><td>${cellText(k.owner)}</td></tr>`}
 function bindKriRows(){
   document.querySelectorAll('[data-kri]').forEach(r=>{
     r.onclick=()=>showEvidence(r.dataset.kri);
     r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showEvidence(r.dataset.kri)}};
   });
 }
-function renderKri(){const rows=filteredKri();if(evidenceDetail.dataset.kriSelected&&!rows.some(k=>k.id===evidenceDetail.dataset.kriSelected))clearEvidence();document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';document.getElementById('executive-kri').innerHTML=rows.filter(k=>k.status!=='GREEN').slice(0,5).map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;bindKriRows()}
+function renderKri(){
+  const rows=filteredKri();
+  const nonGreen=rows.filter(k=>k.status!=='GREEN');
+  const summary=nonGreen.slice(0,5);
+  if(evidenceDetail.dataset.kriSelected&&!rows.some(k=>k.id===evidenceDetail.dataset.kriSelected))clearEvidence();
+  document.getElementById('kri-rows').innerHTML=rows.map(k=>kriRow(k)).join('')||'<tr><td colspan="7">No KRI matches the selected filters.</td></tr>';
+  document.getElementById('executive-kri').innerHTML=summary.map(k=>kriRow(k,true)).join('')||'<tr><td colspan="3">No open signal matches.</td></tr>';
+  document.getElementById('red-count').textContent=rows.filter(k=>k.status==='RED').length;
+  document.getElementById('amber-count').textContent=rows.filter(k=>k.status==='AMBER').length;
+  document.getElementById('visible-owner-count').textContent=new Set(rows.map(k=>k.owner)).size;
+  document.getElementById('executive-shown').textContent=summary.length;
+  document.getElementById('executive-matching').textContent=nonGreen.length;
+  bindKriRows();
+}
 const evidenceDetail=document.getElementById('evidence-detail');
 const emptyEvidence=evidenceDetail.innerHTML;
 function showEvidence(id){
@@ -224,6 +237,17 @@ initPolicyRows();renderPolicy();renderGrades();renderModelThresholds();renderKri
 </script>
 <script src="../../assets/translations-vi.js"></script>
 <script src="../../assets/kri-translations-vi.js"></script>
+<script>
+window.PORTFOLIO_TRANSLATIONS_VI=Object.assign({},window.PORTFOLIO_TRANSLATIONS_VI,{
+  "Named owners shown": "Đầu mối phụ trách đang hiển thị",
+  "Distinct owners in filtered rows": "Số đầu mối khác nhau trong các dòng đã lọc",
+  "Showing": "Hiển thị",
+  "of": "trên",
+  "non-Green signals matching the filters (at most five).": "tín hiệu không Xanh khớp bộ lọc (tối đa năm).",
+  "critical alerts": "cảnh báo nghiêm trọng",
+  "Status and owner filters apply to the counts and rows. The closure standard is a requirement, not a completion rate.": "Bộ lọc trạng thái và đầu mối áp dụng cho số đếm và các dòng. Chuẩn đóng cảnh báo là yêu cầu, không phải tỷ lệ đã xử lý."
+});
+</script>
 <script src="../../assets/i18n.js"></script>
 </body>
 </html>
