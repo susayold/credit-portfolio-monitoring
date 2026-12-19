@@ -265,7 +265,8 @@
                 <button type="button" class="button" id="bi-expand">Full screen</button>
               </div>
               <div class="bi-frame">
-                <img loading="lazy" width="1855" height="1080" src="powerbi/page-01.jpg" alt="Power BI Desktop · 01" id="bi-slide">
+                <button type="button" class="bi-exit" aria-label="Exit full screen">×</button>
+                <img loading="lazy" width="1251" height="704" src="powerbi/report-01.png" alt="Power BI Desktop · 01" id="bi-slide">
                 <div class="bi-tabs" aria-label="Power BI pages">
                   ${['Overview','Model drift','Migration','Vintage','Credit policy','ECL','Banks & SME','Early warning'].map((label,i)=>'<button type="button" data-bi="'+(i+1)+'" aria-pressed="'+(i===0)+'">0'+(i+1)+' · '+label+'</button>').join('')}
                 </div>
@@ -468,18 +469,46 @@
   showMeasures();
   }
   const viewer = document.querySelector('.bi-report');
-  viewer.addEventListener('click', function(e) {
-    const b = e.target.closest('[data-bi]');
-    if (b) {
-      const slide = document.getElementById('bi-slide');
-      slide.src = 'powerbi/page-0'+b.dataset.bi+'.jpg';
-      slide.alt = 'Power BI Desktop · '+b.textContent;
-      viewer.querySelectorAll('[data-bi]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-    }
-    if (e.target.closest('#bi-expand')) {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (viewer.requestFullscreen) viewer.requestFullscreen();
-      else viewer.classList.toggle('bi-wide');
-    }
+  const slide = viewer.querySelector('#bi-slide');
+  const tabs = [...viewer.querySelectorAll('[data-bi]')];
+  let idle, index = 0;
+  const wide = () => document.fullscreenElement === viewer || viewer.classList.contains('bi-wide');
+  function selectPage(n) {
+    index = (n + tabs.length) % tabs.length;
+    slide.src = 'powerbi/report-0'+(index+1)+'.png';
+    slide.alt = 'Power BI Desktop · '+tabs[index].textContent;
+    tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+    tabs[index].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  function reveal() {
+    if (!wide()) return;
+    viewer.classList.add('bi-controls');
+    clearTimeout(idle);
+    idle = setTimeout(()=>viewer.classList.remove('bi-controls'),1800);
+  }
+  function exit() {
+    if (document.fullscreenElement===viewer) document.exitFullscreen();
+    viewer.classList.remove('bi-wide','bi-controls');
+  }
+  function expand() {
+    if (wide()) return exit();
+    viewer.classList.remove('bi-controls');
+    if (viewer.requestFullscreen) viewer.requestFullscreen().catch(()=>viewer.classList.add('bi-wide'));
+    else viewer.classList.add('bi-wide');
+  }
+  viewer.addEventListener('pointermove',reveal);
+  viewer.addEventListener('click',function(e) {
+    const b=e.target.closest('[data-bi]');
+    if (b) selectPage(Number(b.dataset.bi)-1);
+    else if (e.target.closest('.bi-exit')) exit();
+    else if (e.target.closest('#bi-expand') || (e.target===slide && !wide())) expand();
+    else if (wide()) reveal();
+  });
+  document.addEventListener('keydown',e=>{
+    if (!wide()) return;
+    if (e.key==='Escape') exit();
+    else if (e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();selectPage(index+(e.key==='ArrowLeft'?-1:1));
+    } else if(e.key==='Tab') reveal();
   });
 })();
