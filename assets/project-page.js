@@ -266,7 +266,7 @@
               </div>
               <div class="bi-frame">
                 <button type="button" class="bi-exit" aria-label="Exit full screen">×</button>
-                <img loading="lazy" width="1251" height="704" src="powerbi/report-01.png" alt="Power BI Desktop · 01" id="bi-slide">
+                <img loading="lazy" width="1251" height="685" src="powerbi/report-01.png?v=3" alt="Power BI Desktop · 01" id="bi-slide">
                 <div class="bi-tabs" aria-label="Power BI pages">
                   ${['Overview','Model drift','Migration','Vintage','Credit policy','ECL','Banks & SME','Early warning'].map((label,i)=>'<button type="button" data-bi="'+(i+1)+'" aria-pressed="'+(i===0)+'">0'+(i+1)+' · '+label+'</button>').join('')}
                 </div>
@@ -475,7 +475,7 @@
   const wide = () => document.fullscreenElement === viewer || viewer.classList.contains('bi-wide');
   function selectPage(n) {
     index = (n + tabs.length) % tabs.length;
-    slide.src = 'powerbi/report-0'+(index+1)+'.png';
+    slide.src = 'powerbi/report-0'+(index+1)+'.png?v=3';
     slide.alt = 'Power BI Desktop · '+tabs[index].textContent;
     tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
     tabs[index].scrollIntoView({block:'nearest',inline:'nearest'});
