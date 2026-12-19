@@ -164,6 +164,7 @@
     ...(project.resultTables.length ? [["results", "Results"]] : []),
     ...(project.charts.length ? [["visuals", "Visuals"]] : []),
     ["validation", "Validation"],
+    ["power-bi", "Power BI"],
     ["artifacts", "Artifacts"]
   ].map(function (item) { return `<a href="#${item[0]}">${item[1]}</a>`; }).join("");
 
@@ -182,6 +183,7 @@
             <p class="project-thesis">${escapeHtml(project.thesis)}</p>
             <div class="tag-list">${project.tags.map(function (tag) { return `<span class="tag">${escapeHtml(tag)}</span>`; }).join("")}</div>
             ${heroAction}
+            <a class="bi-jump" href="#power-bi">Power BI report ↓</a>
           </div>
         </div>
       </section>
@@ -254,6 +256,32 @@
             <ul>${limitations}</ul>
           </section>
 
+          <section class="project-section" id="power-bi">
+            <p class="eyebrow">Additional reporting work</p>
+            <h2>Portfolio monitoring in Power BI</h2>
+            <div class="bi-report">
+              <div class="bi-caption">
+                <p>Power BI Desktop · 8 report pages · 92 DAX measures</p>
+                <button type="button" class="button" id="bi-expand">Full screen</button>
+              </div>
+              <div class="bi-frame">
+                <img loading="lazy" width="1855" height="1080" src="powerbi/page-01.jpg" alt="Power BI Desktop · 01" id="bi-slide">
+                <div class="bi-tabs" aria-label="Power BI pages">
+                  ${['Overview','Model drift','Migration','Vintage','Credit policy','ECL','Banks & SME','Early warning'].map((label,i)=>'<button type="button" data-bi="'+(i+1)+'" aria-pressed="'+(i===0)+'">0'+(i+1)+' · '+label+'</button>').join('')}
+                </div>
+              </div>
+              <small>Desktop screenshots. Select a tab to view each page.</small>
+            </div>
+            <div class="measure-library">
+              <h3>DAX measures</h3>
+              <div class="measure-tools">
+                <select aria-label="Model table" id="measure-table" data-i18n-ignore></select>
+                <input type="search" id="measure-query" placeholder="Search DAX" aria-label="Search DAX">
+              </div>
+              <div id="measure-code" data-i18n-ignore></div>
+            </div>
+          </section>
+
           <section class="project-section" id="artifacts">
             <p class="eyebrow">Supporting analysis</p>
             <h2>Methods, controls and source outputs</h2>
@@ -293,4 +321,165 @@
       <button class="dialog-close" type="button" data-dialog-close aria-label="Close image">X</button>
       <img src="" alt="">
     </dialog>`;
+  {
+  const formulas = {
+  "Segments": {
+    "Accounts": "SUM('Segments'[CountRows])",
+    "Matured": "SUM('Segments'[Eligible])",
+    "Exposure": "SUM('Segments'[Amount])",
+    "Bad": "SUM('Segments'[Events])",
+    "EL proxy": "SUM('Segments'[Loss])",
+    "Bad rate": "DIVIDE([Bad],[Matured])",
+    "Exposure share": "DIVIDE([Exposure],CALCULATE([Exposure],REMOVEFILTERS(Segments)))",
+    "Loss share": "DIVIDE([EL proxy],CALCULATE([EL proxy],REMOVEFILTERS(Segments)))",
+    "EL intensity": "DIVIDE([EL proxy],[Exposure])"
+  },
+  "Originations": {
+    "Booked": "SUM('Originations'[Volume])",
+    "Assessed": "SUM('Originations'[Eligible])",
+    "Bad accounts": "SUM('Originations'[Events])",
+    "Booked amount": "SUM('Originations'[Amount])",
+    "Expected loss": "SUM('Originations'[Loss])",
+    "Event rate": "DIVIDE([Bad accounts],[Assessed])",
+    "Maturity": "DIVIDE([Assessed],[Booked])",
+    "Mean PD": "DIVIDE(SUM(Originations[PD total]),[Assessed])"
+  },
+  "Servicing": {
+    "Population": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Base]), Servicing[Month] = LastMonth)",
+    "Opening": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Start]), Servicing[Month] = LastMonth)",
+    "Inflow": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[New]), Servicing[Month] = LastMonth)",
+    "Cures": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Recovered]), Servicing[Month] = LastMonth)",
+    "To default": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Charged]), Servicing[Month] = LastMonth)",
+    "Closures": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Closed]), Servicing[Month] = LastMonth)",
+    "Other": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Net]), Servicing[Month] = LastMonth)",
+    "Ending": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[End]), Servicing[Month] = LastMonth)",
+    "DPD 30+": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[R30]), Servicing[Month] = LastMonth)",
+    "DPD 60+": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[R60]), Servicing[Month] = LastMonth)",
+    "DPD 90+": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[R90]), Servicing[Month] = LastMonth)",
+    "Defaults": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Default count]), Servicing[Month] = LastMonth)",
+    "New defaults": "VAR LastMonth = MAX(Servicing[Month]) RETURN CALCULATE(MAX(Servicing[Flow]), Servicing[Month] = LastMonth)",
+    "Bridge gap": "[Opening]+[Inflow]-[Cures]-[To default]-[Closures]+[Other]-[Ending]"
+  },
+  "Cohorts": {
+    "Cohort size": "CALCULATE(SUM(Cohorts[Volume]),Cohorts[MOB]=1)",
+    "DPD by age": "DIVIDE(SUM(Cohorts[Late]),SUM(Cohorts[Volume]))",
+    "Default by age": "DIVIDE(SUM(Cohorts[Defaults N]),SUM(Cohorts[Volume]))",
+    "MOB 3": "CALCULATE([DPD by age],Cohorts[MOB]=3)",
+    "MOB 6": "CALCULATE([DPD by age],Cohorts[MOB]=6)",
+    "MOB 12": "CALCULATE([DPD by age],Cohorts[MOB]=12)",
+    "MOB 24": "CALCULATE([DPD by age],Cohorts[MOB]=24)",
+    "MOB 36": "CALCULATE([DPD by age],Cohorts[MOB]=36)",
+    "Default at 36": "CALCULATE([Default by age],Cohorts[MOB]=36)"
+  },
+  "Migration": {
+    "Transitions": "SUM(Migration[N])",
+    "Current": "DIVIDE(SUM(Migration[C0]),[Transitions])",
+    "1–29": "DIVIDE(SUM(Migration[C1]),[Transitions])",
+    "30–59": "DIVIDE(SUM(Migration[C2]),[Transitions])",
+    "60–89": "DIVIDE(SUM(Migration[C3]),[Transitions])",
+    "90+": "DIVIDE(SUM(Migration[C4]),[Transitions])",
+    "Default": "DIVIDE(SUM(Migration[C5]),[Transitions])",
+    "Closed": "DIVIDE(SUM(Migration[C6]),[Transitions])",
+    "Worse": "DIVIDE(SUM(Migration[W]),[Transitions])",
+    "Stable": "DIVIDE(SUM(Migration[S]),[Transitions])",
+    "Better": "DIVIDE(SUM(Migration[B]),[Transitions])",
+    "Cure rate": "DIVIDE(SUM(Migration[Cured]),SUM(Migration[Eligible]))"
+  },
+  "Indicators": {
+    "Indicators count": "COUNTROWS(Indicators)",
+    "Red": "COALESCE(CALCULATE(COUNTROWS('Indicators'),KEEPFILTERS('Indicators'[Status]=\"RED\")),0)",
+    "Amber": "COALESCE(CALCULATE(COUNTROWS('Indicators'),KEEPFILTERS('Indicators'[Status]=\"AMBER\")),0)",
+    "Green": "COALESCE(CALCULATE(COUNTROWS('Indicators'),KEEPFILTERS('Indicators'[Status]=\"GREEN\")),0)"
+  },
+  "Actions": {
+    "Actions count": "COUNTROWS(Actions)",
+    "Open items": "COALESCE(CALCULATE(COUNTROWS('Actions'),KEEPFILTERS('Actions'[Status]=\"OPEN\")),0)",
+    "Closed items": "COALESCE(CALCULATE(COUNTROWS('Actions'),KEEPFILTERS('Actions'[Status]=\"CLOSED\")),0)",
+    "Closure rate": "DIVIDE([Closed items],[Actions count])"
+  },
+  "Scores": {
+    "AUC": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[A]),'Scores'[Month]=D)",
+    "KS": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[K]),'Scores'[Month]=D)",
+    "Gini": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[G]),'Scores'[Month]=D)",
+    "PD PSI": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[P]),'Scores'[Month]=D)",
+    "O to E": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[O]),'Scores'[Month]=D)",
+    "Calibration gap": "VAR D = MAX('Scores'[Month]) RETURN CALCULATE(MAX('Scores'[Gap]),'Scores'[Month]=D)"
+  },
+  "Rules": {
+    "Approved": "MAX(Rules[A])",
+    "Review": "MAX(Rules[R])",
+    "Declined": "MAX(Rules[D])",
+    "Auto bad": "MAX(Rules[B])",
+    "Capture": "MAX(Rules[C])",
+    "Auto EL": "MAX(Rules[E])"
+  },
+  "Scenarios": {
+    "Weight": "MAX(Scenarios[W])",
+    "Scenario loss": "MAX(Scenarios[E])",
+    "ECL rate": "MAX(Scenarios[R])",
+    "vs base": "MAX(Scenarios[U])"
+  },
+  "Provision": {
+    "Eligible loans": "SUM('Provision'[N])",
+    "EAD": "SUM('Provision'[E])",
+    "Base": "SUM('Provision'[B])",
+    "Weighted": "SUM('Provision'[W])",
+    "Downside": "SUM('Provision'[D])",
+    "Severe": "SUM('Provision'[S])",
+    "Downside uplift": "DIVIDE([Downside]-[Base],[Base])"
+  },
+  "Stress": {
+    "Stressed ECL": "MAX(Stress[E])",
+    "Change": "MAX(Stress[D])"
+  },
+  "Banks": {
+    "NPL": "MAX(Banks[N])/100",
+    "Group 2": "MAX(Banks[G])/100",
+    "Coverage": "MAX(Banks[C])/100",
+    "NPL delta": "MAX(Banks[D])/100"
+  },
+  "Mortgages": {
+    "All loans": "VAR D = MAX('Mortgages'[Month]) RETURN CALCULATE(MAX('Mortgages'[A]),'Mortgages'[Month]=D)/100",
+    "Branch": "VAR D = MAX('Mortgages'[Month]) RETURN CALCULATE(MAX('Mortgages'[B]),'Mortgages'[Month]=D)/100",
+    "Partner": "VAR D = MAX('Mortgages'[Month]) RETURN CALCULATE(MAX('Mortgages'[C]),'Mortgages'[Month]=D)/100"
+  }
+};
+  const table = document.querySelector('#measure-table');
+  const query = document.querySelector('#measure-query');
+  const code = document.querySelector('#measure-code');
+  for (const [name, measures] of Object.entries(formulas)) {
+    table.add(new Option(name + ' (' + Object.keys(measures).length + ')', name));
+  }
+  function showMeasures() {
+    const keyword = query.value.trim().toLowerCase();
+    code.replaceChildren();
+    for (const [name, expression] of Object.entries(formulas[table.value])) {
+      if (!(name+' '+expression).toLowerCase().includes(keyword)) continue;
+      const pre = document.createElement('pre');
+      const label = document.createElement('strong');
+      label.textContent = name;
+      pre.append(label, ' = '+expression);
+      code.append(pre);
+    }
+    if (!code.children.length) code.textContent = '0 / '+Object.keys(formulas[table.value]).length;
+  }
+  table.onchange = () => {query.value = ''; showMeasures()};
+  query.oninput = showMeasures;
+  showMeasures();
+  }
+  const viewer = document.querySelector('.bi-report');
+  viewer.addEventListener('click', function(e) {
+    const b = e.target.closest('[data-bi]');
+    if (b) {
+      const slide = document.getElementById('bi-slide');
+      slide.src = 'powerbi/page-0'+b.dataset.bi+'.jpg';
+      slide.alt = 'Power BI Desktop · '+b.textContent;
+      viewer.querySelectorAll('[data-bi]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+    }
+    if (e.target.closest('#bi-expand')) {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (viewer.requestFullscreen) viewer.requestFullscreen();
+      else viewer.classList.toggle('bi-wide');
+    }
+  });
 })();

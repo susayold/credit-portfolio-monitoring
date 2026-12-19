@@ -3,3 +3,7 @@ Thumbs.db
 *.tmp
 __pycache__/
 .venv/
+
+# Keep portfolio reports and exported data local.
+/powerbi/*.pbix
+/powerbi/*.json

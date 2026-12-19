@@ -2,6 +2,14 @@
   "use strict";
 
   const curated = {
+    "DAX measures": "Công thức DAX",
+    "Search DAX": "Tìm công thức DAX",
+    "Power BI report ↓": "Báo cáo Power BI ↓",
+    "Additional reporting work": "Báo cáo bổ sung",
+    "Portfolio monitoring in Power BI": "Giám sát danh mục bằng Power BI",
+    "Power BI Desktop · 8 report pages · 92 DAX measures": "Power BI Desktop · 8 trang báo cáo · 92 công thức DAX",
+    "Desktop screenshots. Select a tab to view each page.": "Ảnh chụp từ Power BI Desktop. Chọn từng thẻ để xem các trang báo cáo.",
+    "Full screen": "Toàn màn hình",
     "FR": "FR",
     "Financial Risk Analytics": "Phân tích Rủi ro Tài chính",
     "Financial Risk Analytics Portfolio": "Danh mục Dự án Phân tích Rủi ro Tài chính",

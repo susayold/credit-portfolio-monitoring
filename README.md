@@ -40,6 +40,10 @@ This project presents a governed credit portfolio monitoring framework that conn
 - [Limitations](LIMITATIONS.md)
 - [Artifact index](ARTIFACT_INDEX.md)
 
+### Additional Power BI report
+
+[View eight Power BI Desktop screenshots and browse 92 DAX measures](https://susayold.github.io/credit-portfolio-monitoring/#power-bi)
+
 ## Analytical Boundary
 
 Observed accepted/booked-account evidence is kept separate from synthetic servicing controls. Synthetic monthly delinquency states support implementation and reconciliation testing only; they are not presented as observed bank servicing history.
