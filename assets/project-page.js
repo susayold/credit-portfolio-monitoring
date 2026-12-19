@@ -273,6 +273,12 @@
               </div>
               <small>Desktop screenshots. Select a tab to view each page.</small>
             </div>
+            <article class="bi-insight" data-i18n-ignore aria-live="polite" aria-atomic="true">
+              <div class="bi-meta"><b></b><span></span></div>
+              <h3></h3>
+              <div class="bi-analysis"><p></p><p></p></div>
+              <div class="bi-decision"><strong></strong><p></p></div>
+            </article>
             <div class="measure-library">
               <h3>DAX measures</h3>
               <div class="measure-tools">
@@ -473,8 +479,155 @@
   const tabs = [...viewer.querySelectorAll('[data-bi]')];
   let idle, index = 0;
   const wide = () => document.fullscreenElement === viewer || viewer.classList.contains('bi-wide');
+  const briefings = [
+  [
+    [
+      "Kết quả quan sát · Hồ sơ đã giải ngân",
+      "Nhóm giải ngân tháng 12/2017 vượt ngưỡng cảnh báo đỏ 3,35 điểm phần trăm",
+      "Trong 1.347.681 hồ sơ đã giải ngân, có 1.291.521 hồ sơ đủ thời gian theo dõi. Tỷ lệ hồ sơ xấu của nhóm này là 20,16%. Nếu đưa cả 56.160 hồ sơ chưa đủ thời gian theo dõi vào mẫu số, ta sẽ đánh giá thấp rủi ro.",
+      "Tháng 12/2017 là lứa giải ngân gần nhất đủ thời gian đánh giá. Trong 10.045 hồ sơ, có 2.145 hồ sơ xấu. Tỷ lệ này tăng từ 20,88% ở lứa tháng 11 lên 21,35% ở lứa tháng 12, vượt ngưỡng đỏ 18%.",
+      "Tôi đề xuất tách mức tăng theo hạng rủi ro và mục đích vay, sau đó kiểm tra FICO và tỷ lệ nợ trên thu nhập. Kết quả sẽ cho biết nên điều chỉnh chính sách ở phân khúc nào."
+    ],
+    [
+      "Observed outcomes · Booked accounts",
+      "The December 2017 bad rate exceeded the red threshold by 3.35 percentage points",
+      "Of 1,347,681 booked accounts, 1,291,521 had enough follow-up to measure outcomes. Their bad rate was 20.16%. Including the 56,160 unseasoned accounts in the denominator would understate risk.",
+      "In the latest eligible cohort, 2,145 of 10,045 accounts met the study’s bad-outcome definition. The rate rose from 20.88% in November to 21.35% in December, above the 18% red threshold.",
+      "I would break down the increase by grade and loan purpose, then check FICO and debt-to-income ratios to identify where a policy change would have the most impact."
+    ]
+  ],
+  [
+    [
+      "Giám sát mô hình · Tháng 12/2017",
+      "Mô hình phân hạng kém hơn và dự báo rủi ro thấp hơn thực tế",
+      "Từ tháng 11 sang tháng 12, AUC giảm từ 0,610 xuống 0,597 và KS giảm từ 16,47% xuống 13,84%. Cả hai chỉ số cho thấy khả năng phân biệt hồ sơ tốt và xấu yếu đi trong kỳ.",
+      "Xác suất vỡ nợ dự báo bình quân là 18,47%, trong khi tỷ lệ quan sát là 21,35%. Chênh lệch 2,89 điểm phần trăm vẫn trong vùng xanh của dự án, nhưng PSI của phân phối PD đã lên 0,127, thuộc vùng vàng.",
+      "Tôi đề xuất Model Risk kiểm tra thay đổi cơ cấu điểm tín dụng, FICO, tỷ lệ nợ trên thu nhập và dữ liệu thiếu. Cần xác định nguyên nhân trước khi quyết định hiệu chỉnh mô hình."
+    ],
+    [
+      "Model monitoring · December 2017",
+      "The model ranked borrowers less effectively and underestimated risk",
+      "From November to December, AUC fell from 0.610 to 0.597 and KS fell from 16.47% to 13.84%. Both measures point to weaker separation between good and bad outcomes in this cohort.",
+      "Mean predicted default probability was 18.47% against a 21.35% observed bad rate. The 2.89 percentage point calibration gap remained within the study’s green band, while the PD distribution’s PSI reached 0.127, in the amber band.",
+      "I would ask Model Risk to check shifts in score bands, FICO, debt-to-income ratios and missing values before deciding whether to recalibrate."
+    ]
+  ],
+  [
+    [
+      "Mô phỏng thu hồi nợ · 1,8 triệu lượt chuyển nhóm",
+      "93,39% lượt giữ nguyên nhóm, nhưng rủi ro tập trung ở các khoản đã quá hạn",
+      "Tỷ lệ ổn định cao chủ yếu vì hơn 1,6 triệu lượt bắt đầu ở nhóm đúng hạn. Khi chỉ xét nhóm quá hạn 60–89 ngày, 12.227 trên 29.037 lượt chuyển sang nhóm 90 ngày trở lên, tương đương 42,11%.",
+      "Trong số các lượt bắt đầu ở nhóm 90 ngày trở lên, 48,73% chuyển sang vỡ nợ ở kỳ tiếp theo. Hai tỷ lệ này có mẫu số riêng và phản ánh giả định của mô phỏng.",
+      "Tôi đề xuất kiểm thử phương án liên hệ khách hàng từ nhóm 30–59 ngày và theo dõi tỷ lệ chuyển nhóm ở kỳ sau. Trước khi áp dụng, cần đối chiếu với lịch sử thu hồi nợ thực tế."
+    ],
+    [
+      "Synthetic servicing · 1.8 million transitions",
+      "A 93.39% stability rate masks risk in already overdue accounts",
+      "Over 1.6 million transitions began with a current account, which explains the high overall stability rate. Among accounts starting 60–89 days past due, 12,227 of 29,037 transitions moved to 90+ days, or 42.11%.",
+      "Of the transitions starting at 90+ days, 48.73% moved into default in the next period. These percentages use separate starting populations and reflect the simulation assumptions.",
+      "I would test earlier outreach at 30–59 days past due and track next-period migration. The collections team should validate the simulated transitions against actual servicing records before rollout."
+    ]
+  ],
+  [
+    [
+      "Hai mô phỏng độc lập · Tuổi khoản vay và kênh giải ngân",
+      "Tỷ lệ quá hạn toàn danh mục giảm nhẹ trong khi kênh đối tác xấu đi",
+      "Trong mô phỏng vay mua nhà tháng 11/2026, tỷ trọng dư nợ quá hạn từ 30 ngày giảm từ 2,95% xuống 2,92%. Riêng kênh đối tác dự án tăng từ 4,16% lên 4,51%, hơn gấp đôi mức 2,13% của kênh chi nhánh.",
+      "Mô phỏng vintage riêng cho thấy tỷ lệ quá hạn từ 30 ngày theo số tài khoản tăng từ 6,29% ở tháng thứ 12 lên 16,29% ở tháng thứ 36. Vì vậy, khi so sánh các lứa giải ngân, cần đặt chúng ở cùng tuổi khoản vay.",
+      "Tôi đề xuất giữ trần dư nợ kênh đối tác, tạm hoãn mở rộng cho vay với tỷ lệ khoản vay trên giá trị tài sản (LTV) vượt 75% và rà soát các khoản vừa chuyển sang nhóm quá hạn từ 90 ngày."
+    ],
+    [
+      "Two independent simulations · Loan age and origination channel",
+      "Overall mortgage arrears eased, but the partner channel deteriorated",
+      "In the November 2026 mortgage simulation, the share of balances at least 30 days past due fell from 2.95% to 2.92%. For project partners it rose from 4.16% to 4.51%, more than twice the branch rate of 2.13%.",
+      "In the separate vintage simulation, the share of accounts 30+ days overdue rose from 6.29% at month 12 to 16.29% at month 36. Comparing origination cohorts at the same age helps separate seasoning from a change in credit quality.",
+      "I would keep the partner exposure cap, pause expansion above 75% loan-to-value and review loans that just crossed 90 days past due."
+    ]
+  ],
+  [
+    [
+      "Mô phỏng chính sách · Cùng 1.291.521 hồ sơ",
+      "P1 giảm tỷ lệ hồ sơ xấu trong nhóm duyệt tự động nhưng cần thẩm định thêm 391.570 hồ sơ",
+      "Cho vay hợp nhất nợ chiếm 61,25% tổng dư nợ phân tích. Khi thử hạ ngưỡng duyệt tự động từ 25% ở P0 xuống 20% ở P1, tỷ lệ hồ sơ xấu trong nhóm được duyệt tự động giảm từ 17,64% xuống 14,64%.",
+      "Đổi lại, số hồ sơ phải thẩm định thủ công tăng từ 261.015 lên 652.585. Tổn thất kỳ vọng của nhóm duyệt tự động giảm gần một nửa, nhưng chưa thể coi đó là khoản tiết kiệm toàn danh mục vì chưa biết bao nhiêu hồ sơ sẽ được duyệt sau thẩm định.",
+      "Tôi đề xuất chạy thử P1 trên phạm vi hẹp. Trước khi mở rộng, cần đo thời gian xử lý, tỷ lệ duyệt sau thẩm định và tổng tổn thất của hai nhóm duyệt tự động và duyệt thủ công."
+    ],
+    [
+      "Historical policy replay · Same 1,291,521 accounts",
+      "P1 lowers the bad rate on automatic approvals but sends 391,570 more cases to review",
+      "Debt consolidation represents 61.25% of full-book exposure. In the historical replay, lowering the automatic approval cutoff from 25% under P0 to 20% under P1 brought the bad rate among automatic approvals down from 17.64% to 14.64%.",
+      "Manual reviews rose from 261,015 to 652,585. Expected loss on automatic approvals nearly halved. The final decisions on reviewed cases are unknown, so we cannot claim those savings across the portfolio.",
+      "I would pilot P1 on a limited scale and measure turnaround time, approval after review and losses across both approval routes before expanding."
+    ]
+  ],
+  [
+    [
+      "Ước tính ECL · Tháng 12/2018",
+      "Giả định về thời hạn tính tổn thất làm ECL tăng 35,62%",
+      "Trên cùng 186.566 khoản vay, ECL ước tính cho 12 tháng là 87,49 triệu đơn vị phân tích. Khi tính tổn thất cho cả thời hạn còn lại của 90.111 hồ sơ được xếp vào Stage 2 theo tiêu chí thay thế, ECL tăng lên 118,65 triệu.",
+      "Ở kịch bản bất lợi, ECL đạt 167,03 triệu, cao hơn 53,85% so với kịch bản cơ sở 108,57 triệu. Mức tăng này vượt ngưỡng cảnh báo 50%. Kịch bản nghiêm trọng có trọng số 0% trong ECL bình quân.",
+      "Tôi đề xuất kiểm chứng dấu hiệu gia tăng đáng kể rủi ro tín dụng của nhóm Stage 2 và đánh giá nhu cầu dự phòng bổ sung. Các con số trên là kết quả phân tích độ nhạy, chưa phải số dự phòng đã hạch toán."
+    ],
+    [
+      "ECL sensitivity · December 2018",
+      "Extending the loss horizon raises estimated ECL by 35.62%",
+      "Across the same 186,566 loans, the 12-month estimate was 87.49 million analytical units. Applying a lifetime horizon to the 90,111 accounts assigned to Stage 2 by proxy raised the estimate to 118.65 million.",
+      "Downside ECL reached 167.03 million, 53.85% above the 108.57 million base case. That exceeds the 50% alert threshold. The severe scenario carries zero weight in the probability-weighted estimate.",
+      "I would verify evidence of a significant increase in credit risk for the Stage 2 accounts and assess the need for a buffer. These figures measure sensitivity and do not represent a booked allowance."
+    ]
+  ],
+  [
+    [
+      "BCTC ngân hàng và mô phỏng SME · Hai nguồn độc lập",
+      "Báo cáo SME đã đủ điều kiện phát hành, khoản vượt hạn mức 5 tỷ đồng vẫn còn",
+      "Trong số 12 ngân hàng được so sánh tại ngày 30/09/2026, STB có tỷ lệ nợ nhóm 3–5 cao nhất, ở mức 7,33%. Tỷ lệ bao phủ theo cách tính của dự án là 34,83%. Cần xem thêm biến động nợ nhóm 2 và số dự phòng đã sử dụng để đánh giá diễn biến này.",
+      "Trong bài mô phỏng SME tháng 11, khoản thu gốc ghi nhận muộn giúp đối soát dư nợ F002 từ 56 xuống 44 tỷ đồng. Báo cáo chuyển từ HOLD sang READY. Riêng F001 vẫn có dư nợ 65 tỷ đồng trên hạn mức 60 tỷ đồng.",
+      "Tôi đề xuất phát hành bản dữ liệu đã đối soát và tiếp tục xử lý vi phạm F001. Bộ phận vận hành cần xác minh lần giải ngân ngày 23/11 trước khi đề nghị đóng cảnh báo."
+    ],
+    [
+      "Bank disclosures and simulated SME limits · Independent sources",
+      "The SME report is ready for release, but a VND 5 billion breach remains",
+      "Among the 12 banks compared on 30 September 2026, STB had the highest group 3–5 loan ratio at 7.33%. Core provision coverage was 34.83% under the study definition. I would examine group 2 balances and provision utilisation alongside these ratios.",
+      "In the separate November SME simulation, a late principal receipt reconciled F002 from VND 56 billion to 44 billion. The report moved from HOLD to READY. F001 still had VND 65 billion outstanding against a VND 60 billion limit.",
+      "I would release the reconciled figures and keep the F001 breach open. Operations should verify the 23 November drawdown before recommending closure."
+    ]
+  ],
+  [
+    [
+      "Mô phỏng quản trị cảnh báo · Ngày 11/07/2026",
+      "Bảy cảnh báo đã có người phụ trách, cả bảy vẫn đang mở",
+      "Trong 8 chỉ số rủi ro, 6 chỉ số ở mức đỏ, 1 ở mức vàng và 1 ở mức xanh. Các chỉ số dùng kỳ dữ liệu khác nhau. Bảng này tổng hợp trách nhiệm xử lý, không thể hiện bảy sự cố xảy ra trong cùng một tháng.",
+      "Với tỷ lệ hồ sơ xấu 21,35%, nhóm Portfolio Risk phải chứng minh tỷ lệ đã về mức 18% hoặc thấp hơn trong hai kỳ đủ điều kiện. Với PSI 0,127, nhóm Model Risk phải xác định yếu tố gây dịch chuyển và theo dõi các kỳ tiếp theo.",
+      "Tôi đề xuất Hội đồng Rủi ro yêu cầu từng nhóm trình bằng chứng chậm nhất ngày 15/08/2026. Chỉ đóng cảnh báo khi đáp ứng tiêu chí hoặc có ngoại lệ được phê duyệt theo quy định của từng chỉ số."
+    ],
+    [
+      "Simulated governance · Register as of 11 July 2026",
+      "Seven alerts have owners and all seven remain open",
+      "Of eight risk indicators, six were red, one amber and one green. The indicators come from different reporting periods. This register tracks responsibility across those reviews, so the alerts should not be read as seven events in a single month.",
+      "With the observed bad rate at 21.35%, Portfolio Risk needs evidence of a return to 18% or below for two eligible periods. At a PSI of 0.127, Model Risk needs to identify the drivers of the shift and monitor subsequent cohorts.",
+      "I would ask each owner to bring evidence to the Risk Committee by the 15 August 2026 review deadline. Close each item only when its criteria are met or a permitted exception has been approved."
+    ]
+  ]
+];
+  const insight = document.querySelector('.bi-insight');
+  function showBriefing() {
+    const vi = document.documentElement.lang === 'vi';
+    const [scope,title,first,second,decision] = briefings[index][vi ? 0 : 1];
+    insight.lang = vi ? 'vi' : 'en';
+    insight.querySelector('b').textContent = (vi ? 'Nhận xét' : 'Key findings') + '  /  0' + (index+1);
+    insight.querySelector('.bi-meta span').textContent = scope;
+    insight.querySelector('h3').textContent = title;
+    const paragraphs = insight.querySelectorAll('p');
+    paragraphs[0].textContent = first;
+    paragraphs[1].textContent = second;
+    insight.querySelector('strong').textContent = vi ? 'Đề xuất' : 'Recommendation';
+    paragraphs[2].textContent = decision;
+  }
+  window.addEventListener('portfolio:languagechange',showBriefing);
+  showBriefing();
   function selectPage(n) {
     index = (n + tabs.length) % tabs.length;
+    showBriefing();
     slide.src = 'powerbi/report-0'+(index+1)+'.png?v=3';
     slide.alt = 'Power BI Desktop · '+tabs[index].textContent;
     tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));

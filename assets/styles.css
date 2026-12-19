@@ -1548,3 +1548,13 @@ html[lang="vi"] h4 {
 #measure-code{max-height:320px;overflow:auto}
 #measure-code pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 7px;padding:12px;border-left:3px solid #c49648;background:#f4f7f7;color:#10364f;font:14px/1.6 Consolas,monospace}
 #measure-code strong{color:#116761}
+
+.bi-insight{margin:22px 0 0;padding:clamp(18px,2.2vw,32px);border:1px solid #dcded9;border-radius:10px;background:white;color:#243f4e}
+.bi-insight .bi-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;color:#516874;font-size:13px;font-weight:550}
+.bi-meta b,.bi-decision strong{text-transform:uppercase;font-size:12px;letter-spacing:1.15px;color:#80571a}
+.bi-insight h3{margin:12px 0 16px;color:#10364f;font-size:clamp(21px,1.8vw,28px);line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
+.bi-insight p{margin:0;line-height:1.65;font-size:16px;color:#284452}
+.bi-analysis{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.bi-decision{background:#faf5ea;margin-top:20px;border-left:3px solid #b68942;padding:13px 18px}
+.bi-decision strong{display:block;margin-bottom:4px}
+@media(max-width:1050px){.bi-analysis{grid-template-columns:1fr;gap:10px}.bi-insight p{font-size:15px}.bi-decision{padding:12px}}
